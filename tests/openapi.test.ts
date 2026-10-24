@@ -16,7 +16,7 @@ const llms = await Bun.file('web/public/llms.txt').text();
 describe('the API description', () => {
   test('is OpenAPI 3 for the production origin, at the version of the package', async () => {
     expect(spec.openapi.startsWith('3.')).toBe(true);
-    expect(spec.servers[0].url).toBe('https://php2shell-labs.taptok-test.workers.dev');
+    expect(spec.servers[0].url).toBe('https://php2shell.us');
     const pkg = (await Bun.file('package.json').json()) as { version: string };
     const { ENGINE_VERSION } = await import('../engine/server');
     expect((spec as unknown as { info: { version: string } }).info.version).toBe(pkg.version);

@@ -6,6 +6,13 @@ main = "worker/src/index.ts"
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
+# The public name. wrangler attaches the custom domains (DNS and certificate) on deploy; the
+# workers.dev name keeps answering too.
+routes = [
+  { pattern = "php2shell.us", custom_domain = true },
+  { pattern = "www.php2shell.us", custom_domain = true },
+]
+
 [assets]
 directory = "dist/web"
 binding = "ASSETS"
@@ -15,7 +22,7 @@ run_worker_first = true
 [vars]
 ENGINE_URL = "https://php2shell-engine.fly.dev"
 RENDER_URL = "https://php2shell-render.fly.dev"
-PUBLIC_ORIGIN = "https://php2shell-labs.taptok-test.workers.dev"
+PUBLIC_ORIGIN = "https://php2shell.us"
 ALLOWED_PORTS = "80,443"
 
 [[d1_databases]]

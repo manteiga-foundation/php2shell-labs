@@ -6,7 +6,7 @@ The exposure test makes one ordinary visit to the host you name plus PHP's credi
 
 ## API
 
-- One answer: GET https://php2shell-labs.taptok-test.workers.dev/api/scan?host=example.com
+- One answer: GET https://php2shell.us/api/scan?host=example.com
   or POST /api/scan with {"host": "example.com", "validate": false} and `Accept: application/json`.
   Returns {id, url, pdf, cached, result}; result.assessment has stage, score, verdict, nextStep.
 - Consent: "validate": true (or &validate=1 on GET) runs the exploit validation. Skipped when nothing answered as PHP.
@@ -14,9 +14,9 @@ The exposure test makes one ordinary visit to the host you name plus PHP's credi
   (start, fingerprint, probe..., progress while the 48 MB request uploads, validation, assessment, done, result, saved).
 - Stored result: GET /api/result/{id} (never changes).
 - PDF report: GET /api/report/{id}.pdf (five pages; the first after a quiet spell may take 20 s).
-- Human page: https://php2shell-labs.taptok-test.workers.dev/r/{id} (unlisted, Open Graph preview).
-- Full description: https://php2shell-labs.taptok-test.workers.dev/openapi.json
-- Human documentation: https://php2shell-labs.taptok-test.workers.dev/api
+- Human page: https://php2shell.us/r/{id} (unlisted, Open Graph preview).
+- Full description: https://php2shell.us/openapi.json
+- Human documentation: https://php2shell.us/api
 
 ## Limits
 

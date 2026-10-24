@@ -67,7 +67,7 @@ export function Metrics() {
           <Count label="Failures, 30 days" value={data.totals.failures} />
           <Count label="Scans today" value={last.scans} />
           <Count label="Not exposed, PHP hosts, 30 days" value={`${goodShare}%`} testId="metric-share" />
-          <Count label="Median score, 30 days" value={data.totals.medianScore ?? 0} />
+          <Count label="Hidden versions, 30 days" value={data.days.reduce((n, d) => n + (d.stages.hidden ?? 0), 0)} />
           <Count label="Repeat tests" value={`${repeat}%`} />
           <Count label="Countries, 30 days" value={data.totals.countries ?? 0} />
           <Count label="Exploit validations, 30 days" value={data.totals.validations ?? 0} testId="metric-validations" />

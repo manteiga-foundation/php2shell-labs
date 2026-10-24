@@ -415,18 +415,11 @@ code,
   letter-spacing: 0.14em;
   /* Sized from the ring's width and the label's width (--word-em, set by Ring), so long labels in
      any language stay on one line inside the track; short ones keep the full size. */
-  font-size: min(1.35rem, calc(62cqi / var(--word-em, 5)));
+  font-size: min(1.7rem, calc(66cqi / var(--word-em, 5)));
   white-space: nowrap;
   color: var(--stage-color);
   text-align: center;
   transition: color 400ms;
-}
-
-.ring .number {
-  font-family: var(--font-mono);
-  font-size: 2.6rem;
-  line-height: 1;
-  color: var(--text);
 }
 
 .ring .of {
@@ -1384,7 +1377,6 @@ details.tech summary {
     height: 150pt;
   }
 
-  .ring .number,
   .summary h1,
   .card .state,
   .table td,
@@ -1645,10 +1637,6 @@ details.tech summary {
 /* Before the host answers: the ring waits in a neutral colour, with no arc and no number. */
 .ring.pending .progress {
   opacity: 0.25;
-}
-
-.ring.pending .word {
-  letter-spacing: 0.18em;
 }
 
 /* A result answered from the cache says so, under the status line. */

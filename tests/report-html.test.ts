@@ -6,7 +6,7 @@ import notPhpFixture from '../web/src/fixtures/not-php.json';
 import type { ScanResult } from '../engine/events';
 
 const when = new Date('2026-10-23T12:00:00Z');
-const SHARE = 'https://php2shell-labs.taptok-test.workers.dev/r/abc';
+const SHARE = 'https://php2shell.us/r/abc';
 const fixture = (f: { result: unknown }) => f.result as ScanResult;
 
 describe('the PDF report HTML (five landscape pages)', () => {
@@ -48,10 +48,11 @@ describe('the PDF report HTML (five landscape pages)', () => {
       expect(html).toContain(result.assessment.nextStep.title);
       expect(html).not.toMatch(/undefined|NaN|\[object|null,|null of 100/);
       expect(html).not.toMatch(/\bgrade\b/i);
+      expect(html).not.toMatch(/\b\d{2,3} of 100\b|Score \d/); // the stage is the message; no number for the reader
     }
   });
 
-  test('a host that is not PHP has no number: the ring shows the word alone', () => {
+  test('a host that is not PHP has no place on the ladder: the ring shows the word and says so', () => {
     const html = renderReportHtml(fixture(notPhpFixture), { generatedAt: when, shareUrl: null });
     expect(html).toContain('NOT PHP');
     expect(html).not.toContain('of 100');

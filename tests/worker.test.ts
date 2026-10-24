@@ -9,7 +9,7 @@ import { SCAN_FIXTURES } from '../web/src/fixtures';
 import { MESSAGES } from '../web/src/i18n/messages';
 import { RATE_LIMITS } from '../worker/src/policy';
 
-const ORIGIN = 'https://php2shell-labs.taptok-test.workers.dev';
+const ORIGIN = 'https://php2shell.us';
 
 /** D1's prepare/bind/first/run/all over a memory SQLite with worker/schema.sql applied. */
 function d1(): D1Database {

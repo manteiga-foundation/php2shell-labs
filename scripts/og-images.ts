@@ -37,7 +37,7 @@ function html(stage: string): string {
   .ring{position:absolute;left:90px;top:115px;width:400px;height:400px}
   .ring svg{transform:rotate(-90deg)}
   .centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-  .word{font-weight:700;letter-spacing:.14em;font-size:${s.word.length > 10 ? 26 : s.word.length > 7 ? 30 : 40}px;color:${s.colour};text-align:center;padding:0 40px}
+  .word{font-weight:700;letter-spacing:.14em;font-size:${s.word.length > 10 ? 34 : s.word.length > 7 ? 40 : 50}px;color:${s.colour};text-align:center;padding:0 40px}
   .num{font-family:JetBrains Mono,Menlo,monospace;font-size:84px;line-height:1}
   .of{font-size:16px;letter-spacing:.2em;color:#9aa8d8}
   .text{position:absolute;left:560px;top:150px;width:560px}
@@ -51,7 +51,7 @@ function html(stage: string): string {
     <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(150,170,230,.35)" stroke-width="2" stroke-dasharray="3 9"/>
     <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(150,170,230,.18)" stroke-width="10"/>
     <circle cx="200" cy="200" r="150" fill="none" stroke="${s.colour}" stroke-width="16" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}"/>
-  </svg><div class="centre">${isDefault ? `<div class="word" style="font-size:34px">PHP2SHELL<br>LABS</div>` : `<div class="word">${s.word}</div>${s.score ? `<div class="num">${s.score}</div><div class="of">${s.of ?? 'OF 100'}</div>` : ''}`}</div></div>
+  </svg><div class="centre">${isDefault ? `<div class="word" style="font-size:34px">PHP2SHELL<br>LABS</div>` : `<div class="word">${s.word}</div>`}</div></div>
   <div class="text"><div class="brand"><span class="mark"></span>PHP2Shell Labs</div>
   <h1>${s.h1 ?? (isDefault ? 'Is your server exposed to PHP2Shell?' : `This host is <span style="color:${s.colour}">${s.word.toLowerCase()}</span>`)}</h1>
   <p>${s.line}</p></div>

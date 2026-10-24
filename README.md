@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/manteiga-foundation/php2shell-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/manteiga-foundation/php2shell-labs/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-e0b85c)](LICENSE)
-[![Test your host](https://img.shields.io/badge/test%20your%20host-php2shell--labs-43b48a)](https://php2shell-labs.taptok-test.workers.dev)
-[![API](https://img.shields.io/badge/API-open%2C%20no%20key-1034a6)](https://php2shell-labs.taptok-test.workers.dev/api)
+[![Test your host](https://img.shields.io/badge/test%20your%20host-php2shell.us-43b48a)](https://php2shell.us)
+[![API](https://img.shields.io/badge/API-open%2C%20no%20key-1034a6)](https://php2shell.us/api)
 
 PHP2Shell Labs answers one question about any public web host: is it exposed to PHP2Shell, the
 pair of PHP flaws (CVE-2026-109618 and CVE-2026-109619) disclosed on 21 October 2026 that turn a
@@ -65,14 +65,14 @@ vulnerable version. Only test hosts you are allowed to connect to.
 
 ## Using it
 
-The web: type a host at https://php2shell-labs.taptok-test.workers.dev, in six languages. Every
+The web: type a host at https://php2shell.us, in six languages. Every
 result has a permanent link (`/r/<id>`) with a preview, and a PDF.
 
 The API, open and without a key:
 
 ```
-curl 'https://php2shell-labs.taptok-test.workers.dev/api/scan?host=example.com'
-curl -X POST https://php2shell-labs.taptok-test.workers.dev/api/scan \
+curl 'https://php2shell.us/api/scan?host=example.com'
+curl -X POST https://php2shell.us/api/scan \
   -H 'content-type: application/json' -H 'accept: application/json' \
   -d '{"host": "example.com", "validate": true}'
 ```

@@ -18,21 +18,21 @@ export function labelEm(label: string): number {
   return Array.from(label).reduce((sum, ch) => sum + (ch === ' ' ? 0.45 : /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1.14 : 0.73), 0);
 }
 
-/** The double ring: a dotted outer ring, the track, and the progress arc that fills with the score. */
+/** The double ring: a dotted outer ring, the track, and the arc that fills to the stage's place on the ladder. The number stays in the API; the reader gets the word. */
 /** `neutral`: no stage word is true (the host has not answered yet, or the scan was refused before it was tried); the ring shows this word instead, with no arc and no number. */
 export function Ring({ stage, score, live, neutral = null }: { stage: Stage; score: number | null; live: boolean; neutral?: string | null }) {
   const { t } = useI18n();
   const pending = neutral !== null;
   const offset = C * (1 - Math.max(0, Math.min(100, pending ? 0 : (score ?? 0))) / 100);
   const word = neutral ?? t.stage.label[stage];
-  const scoreText = pending ? t.report.ringScanning : score === null ? t.report.ringNoScore : `${score} ${t.report.ringOf}`;
+  const caption = pending || live ? t.report.ringScanning : '';
   return (
     <div
       className={`ring ${score === null || pending ? 'no-score' : ''} ${pending ? 'pending' : ''}`}
       data-testid="ring"
       style={{ ['--stage-color' as string]: pending ? 'var(--text-faint)' : stageColor(stage), ['--word-em' as string]: labelEm(word).toFixed(2) }}
       role="img"
-      aria-label={t.report.ringAria(word, scoreText)}
+      aria-label={t.report.ringAria(word, caption)}
     >
       <svg viewBox="0 0 260 260" aria-hidden="true">
         <circle className="outer" cx="130" cy="130" r="124" />
@@ -43,10 +43,7 @@ export function Ring({ stage, score, live, neutral = null }: { stage: Stage; sco
         <div className="word" data-testid="stage-word">
           {word}
         </div>
-        <div className="number" data-testid="score">
-          {pending ? '' : (score ?? '')}
-        </div>
-        <div className="of">{live ? t.report.ringScanning : score === null ? t.report.ringNoScore : t.report.ringOf}</div>
+        {caption && <div className="of">{caption}</div>}
       </div>
     </div>
   );

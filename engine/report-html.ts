@@ -186,7 +186,7 @@ function execParagraphs(result: ScanResult, a: Assessment): string[] {
           : a.stage === 'hidden'
             ? `${a.verdict} ${v ? (a.validation.status === 'triggered' ? 'The validation reproduced the out-of-memory bailout, which places the host inside the affected range.' : 'The validation did not reproduce the bailout within the 48 MB test; the version remains the open question.') : 'The validation, which can place a hidden version, did not run.'}`
             : `${a.verdict} ${a.stage === 'no-patch' ? `No fixed release exists for the ${a.version.branch ?? 'this'} branch.` : `The fixed release for this branch is ${a.version.fixedRelease ?? 'available'}.`}${v ? (a.validation.status === 'triggered' ? ' The exploit validation reproduced the out-of-memory bailout, confirming the version.' : ' The exploit validation did not reproduce the bailout within 48 MB; the version still places the host inside the range.') : ''}`;
-  const p3 = `PHP2Shell is a pair of flaws in how PHP reads a large multipart request: a crafted upload drives the process out of memory and, chained with the second flaw, to code execution. The version decides exposure; the validation is evidence that refines it. This report measures PHP2Shell only, not general PHP hygiene. The stage name is the summary${a.score !== null ? `; the score under it (${a.score} of 100) is for those who want a number` : ''}.`;
+  const p3 = `PHP2Shell is a pair of flaws in how PHP reads a large multipart request: a crafted upload drives the process out of memory and, chained with the second flaw, to code execution. The version decides exposure; the validation is evidence that refines it. This report measures PHP2Shell only, not general PHP hygiene. The stage name is the summary; the arc under it marks the stage's place on the ladder, from No patch to Protected.`;
   return [p1, p2, p3];
 }
 
@@ -199,7 +199,8 @@ export function renderReportHtml(result: ScanResult, options: ReportOptions): st
   const colour = STAGE_COLOUR[a.stage];
   const fo = a.foundations;
   const inPlace = [fo.reachable, fo.phpPresent, fo.versionDisclosed, fo.supportedBranch].filter((v) => v === true).length;
-  const scoreBlock = a.score === null ? `<div class="of">No score</div>` : `<div class="num">${a.score}</div><div class="of">of 100</div>`;
+  // The stage is the message: the ring carries the word and the arc, never a number (the API keeps the score for machines).
+  const scoreBlock = a.score === null ? `<div class="of">No score</div>` : '';
   const vs = a.version;
   const versionState =
     vs.status === 'patched' ? 'Fixed release' : vs.status === 'vulnerable' ? 'Inside the affected range' : vs.status === 'no-patch' ? 'Affected, end-of-life branch' : vs.status === 'below-range' ? 'Older than the flaw' : vs.status === 'hidden' ? 'Hidden' : vs.status === 'absent' ? 'No PHP seen' : 'Not read';
@@ -243,7 +244,7 @@ export function renderReportHtml(result: ScanResult, options: ReportOptions): st
       .join('')}</div>
     <div class="rating-card">
       <div class="rating-callout"><div class="label">The one next step</div><div class="title">${esc(a.nextStep.title)}</div><p>${esc(a.nextStep.detail)}</p></div>
-      <div class="rating-visual">${ring(a.stage, a.score, 140, 14)}<div class="rating-visual-text" style="color:${colour}">${esc(STAGE_LABEL[a.stage])}${a.score !== null ? `<br><span class="rating-score">${a.score}</span>` : ''}</div><div class="rating-label">Exposure</div></div>
+      <div class="rating-visual">${ring(a.stage, a.score, 140, 14)}<div class="rating-visual-text" style="color:${colour}">${esc(STAGE_LABEL[a.stage])}</div><div class="rating-label">Exposure</div></div>
     </div>
     <div class="legend-container">${STAGES.map(
       (st) => `<div class="legend-item ${st === a.stage ? 'current' : ''}" style="--rung:${STAGE_COLOUR[st]}"><div class="legend-dot"></div><div class="legend-content"><div class="legend-title">${esc(STAGE_LABEL[st])}</div><div class="legend-desc">${esc(STAGE_MEANING[st])}</div></div></div>`,
@@ -338,8 +339,8 @@ export function renderReportHtml(result: ScanResult, options: ReportOptions): st
         <p class="small">A hidden version is not a patch. A distribution may backport the fix without changing the version header; in that case the host is protected and the report says exposed, which only the operator can resolve. The report measures PHP2Shell alone; it is not a statement about other flaws.</p>
       </div>
       <div>
-        <h4>${a.score === null ? 'No score' : `Score ${a.score} of 100`}</h4>
-        <p class="small">One number per stage, so the stage is the summary: no patch 15, exposed 35, hidden 50, not affected 80, protected 100. A host that is unreachable or not PHP has no score. The validation moves a hidden host to exposed when it reproduces the bailout; it never raises a score.</p>
+        <h4>The ladder</h4>
+        <p class="small">The stage is the summary and the arc its place on the ladder: No patch, Exposed, Hidden, Not affected, Protected. A host that is unreachable or not PHP has no place on it. The validation moves a hidden host to Exposed when it reproduces the bailout; it never moves a host up. The API carries a number per stage (15, 35, 50, 80, 100) for machines that need to sort; readers get the word.</p>
         <h4>The stages</h4>
         <table class="table stages"><tbody>${STAGES.map((st) => `<tr><td class="stage-word" style="color:${STAGE_COLOUR[st]}">${esc(STAGE_LABEL[st])}</td><td>${esc(STAGE_MEANING[st])}</td></tr>`).join('')}</tbody></table>
         <h4>References</h4>

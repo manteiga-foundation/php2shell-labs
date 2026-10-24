@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "summary": "PHP2Shell exposure of a public host: a stage, a score, the one next step.",
     "description": "Open, no key. The exposure test makes one ordinary visit to the host you name plus PHP's credit query, and compares the advertised PHP version with the fixed releases for CVE-2026-109618 and CVE-2026-109619. The exploit validation (validate: true, your consent) adds one small posted request and one large chunked request of about 48 MB and judges the answer; no exploit code is sent. Only test hosts you are allowed to connect to. Exposure results are kept for 24 hours and answered from that cache; a consented validation always runs fresh. Each result has a permanent share link and a PDF. Rate limits: 60 scans per caller address and 30 per host in any hour, 12 validations per caller address in any hour (429 with Retry-After). CORS is open (Access-Control-Allow-Origin: *). Source: https://github.com/manteiga-foundation/php2shell-labs (MIT).",
-    "contact": { "name": "Manteiga Foundation", "email": "hello@manteiga.org", "url": "https://php2shell-labs.taptok-test.workers.dev/api" },
+    "contact": { "name": "Manteiga Foundation", "email": "hello@manteiga.org", "url": "https://php2shell.us/api" },
     "license": { "name": "MIT", "identifier": "MIT" }
   },
-  "servers": [{ "url": "https://php2shell-labs.taptok-test.workers.dev" }],
+  "servers": [{ "url": "https://php2shell.us" }],
   "paths": {
     "/api/scan": {
       "post": {
@@ -45,7 +45,7 @@
       },
       "get": {
         "summary": "Scan a host (one JSON answer)",
-        "description": "The same scan as POST with `Accept: application/json`, for a shell or an agent: `curl 'https://php2shell-labs.taptok-test.workers.dev/api/scan?host=example.com'`. Add `&validate=1` to consent to the validation.",
+        "description": "The same scan as POST with `Accept: application/json`, for a shell or an agent: `curl 'https://php2shell.us/api/scan?host=example.com'`. Add `&validate=1` to consent to the validation.",
         "operationId": "scanGet",
         "parameters": [
           { "name": "host", "in": "query", "required": true, "schema": { "type": "string" } },

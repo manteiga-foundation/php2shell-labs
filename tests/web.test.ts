@@ -134,7 +134,7 @@ describe('view 2: the live report', () => {
     expect(await page.getByTestId('validation-progress').count()).toBe(0);
     await see(page.getByTestId('validation-banner'), /confirmed exposed/);
     await see(page.getByTestId('validation-banner'), /php -v/);
-    await see(page.getByTestId('score'), exact('15'));
+    expect(await page.getByTestId('score').count()).toBe(0); // the stage is the message; the number stays in the API
     await see(page.getByRole('heading', { level: 1 }), exact('Exposed to PHP2Shell'));
     await see(page.getByTestId('verdict'), /no patch available/);
     await see(page.getByTestId('next-step'), /Upgrade to a supported PHP branch/);
@@ -173,7 +173,6 @@ describe('view 2: the live report', () => {
   test('a protected host reads "Not exposed"; without consent the validation card says not run and the recommendations do not ask for it', async () => {
     const { page } = await open('/scan?host=protected.example&demo=protected');
     await see(page.getByTestId('stage-word'), exact('PROTECTED'));
-    await see(page.getByTestId('score'), exact('100'));
     await see(page.getByRole('heading', { level: 1 }), exact('Not exposed'));
     await see(page.getByTestId('next-step'), /Nothing to do today/);
     await see(page.getByTestId('validation-card'), /Not run/);
@@ -196,8 +195,7 @@ describe('view 2: the live report', () => {
     await page.goto(vite.url + '/scan?host=not-php.example:80&demo=not-php');
     await see(page.getByTestId('stage-word'), exact('NOT PHP'));
     await see(page.getByRole('heading', { level: 1 }), exact('Not a PHP host'));
-    expect(((await page.getByTestId('score').textContent()) ?? '').trim()).toBe('');
-    await see(page.getByTestId('ring'), /no score/);
+    expect(await page.getByTestId('ring').textContent()).not.toMatch(/\d/);
     await page.context().close();
   });
 
@@ -210,7 +208,7 @@ describe('view 2: the live report', () => {
     await page.reload();
     await see(page.getByTestId('stage-word'), exact('TESTING'));
     await see(page.getByRole('heading', { level: 1 }), exact('Testing'));
-    expect(((await page.getByTestId('score').textContent()) ?? '').trim()).toBe('');
+    expect(await page.getByTestId('ring').textContent()).not.toMatch(/\d/);
     const text = (await page.locator('main').textContent()) ?? '';
     expect(text).not.toMatch(/Unreachable|UNREACHABLE|No web server answered|complete/i);
     await see(page.getByRole('heading', { level: 1 }), /not run/i, 10000); // the refusal, once it arrives
@@ -225,7 +223,6 @@ describe('view 2: the live report', () => {
     await field.fill('hidden.example');
     await field.press('Enter');
     await see(page.getByTestId('stage-word'), exact('HIDDEN'));
-    await see(page.getByTestId('score'), exact('50'));
     await see(page.getByRole('heading', { level: 1 }), exact('Version hidden'));
     const ring = await page.getByTestId('ring').boundingBox();
     const summary = await page.getByTestId('summary').boundingBox();

@@ -7,7 +7,7 @@ import { MESSAGES } from '../web/src/i18n/messages';
 // pages point at each other with hreflang. Bun implements HTMLRewriter, so the edge's rewrite runs
 // here as it runs on Cloudflare.
 
-const ORIGIN = 'https://php2shell-labs.taptok-test.workers.dev';
+const ORIGIN = 'https://php2shell.us';
 const index = await Bun.file(new URL('../web/index.html', import.meta.url)).text();
 
 async function rewrite(pathname: string): Promise<string> {

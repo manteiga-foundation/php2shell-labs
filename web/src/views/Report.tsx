@@ -385,7 +385,6 @@ function Rubric({ a }: { a: Assessment }) {
   const r = t.report;
   return (
     <>
-      <p className="probe-meta">{r.rubric(a.score === null ? r.ringNoScore : `${a.score} ${r.ringOf}`, t.stage.label[a.stage])}</p>
       <p className="probe-meta">
         {r.stages}{r.sep}{(['no-patch', 'exposed', 'hidden', 'not-affected', 'protected'] as const).map((s) => `${t.stage.label[s]}${r.sep}${t.stage.meaning[s]}`).join(' ')}
       </p>

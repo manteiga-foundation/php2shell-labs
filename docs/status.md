@@ -44,7 +44,7 @@ that changes it; `AGENTS.md` stays the contract.
 
 ## Live
 
-- Edge: Worker `php2shell-labs` at https://php2shell-labs.taptok-test.workers.dev (D1 `php2shell`).
+- Edge: Worker `php2shell-labs` at https://php2shell.us (custom domain; the workers.dev name still answers), D1 `php2shell`.
 - Engine: Fly app `php2shell-engine` (iad), https://php2shell-engine.fly.dev.
 - Renderer: Fly app `php2shell-render` (iad), https://php2shell-render.fly.dev, scales to zero.
 

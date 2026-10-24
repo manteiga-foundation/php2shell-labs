@@ -15,7 +15,7 @@ import { parseTarget, TargetError } from './target';
 import { banner, colorMode, renderReport, summary, type TerminalOptions } from './terminal';
 import type { ScanResult } from './events';
 
-const PUBLIC_ORIGIN = process.env.PHP2SHELL_ORIGIN ?? 'https://php2shell-labs.taptok-test.workers.dev';
+const PUBLIC_ORIGIN = process.env.PHP2SHELL_ORIGIN ?? 'https://php2shell.us';
 const EXPOSED_STAGES = new Set(['exposed', 'no-patch', 'hidden']);
 
 const args = process.argv.slice(2);

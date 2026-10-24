@@ -1,7 +1,7 @@
 // The API page: what an agent or another service needs to scan a host, read a result and fetch
 // the PDF, in one screen. The machine-readable twins are /openapi.json and /llms.txt.
 
-const ORIGIN = 'https://php2shell-labs.taptok-test.workers.dev';
+const ORIGIN = 'https://php2shell.us';
 
 export function Api() {
   return (

@@ -25,7 +25,7 @@ describe('the PDF renderer', () => {
   });
 
   test('prints a landscape Letter PDF with one page per slide, under 1.5 MB, with the fonts embedded', async () => {
-    const res = await pdfFor({ result: protectedFixture.result, shareUrl: 'https://php2shell-labs.taptok-test.workers.dev/r/abc', generatedAt: '2026-10-18T12:00:00Z' });
+    const res = await pdfFor({ result: protectedFixture.result, shareUrl: 'https://php2shell.us/r/abc', generatedAt: '2026-10-18T12:00:00Z' });
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('application/pdf');
     const bytes = new Uint8Array(await res.arrayBuffer());

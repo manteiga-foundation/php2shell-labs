@@ -1,9 +1,11 @@
 # How we score
 
-The score measures one thing: a host's exposure to PHP2Shell (CVE-2026-109618 and
+The stage measures one thing: a host's exposure to PHP2Shell (CVE-2026-109618 and
 CVE-2026-109619). It is not a general PHP or web hygiene grade. The stage name is what a reader acts
-on; the number is for those who want one. The code is `engine/assess.ts`; this page and that file
-change together.
+on, and it is all the report shows: the ring's arc marks the stage's place on the ladder, never a
+number. The API carries one number per stage (`assessment.score`) for machines that need to sort;
+the web, the PDF and the previews do not display it. The code is `engine/assess.ts`; this page and
+that file change together.
 
 ## The idea the score rests on
 
