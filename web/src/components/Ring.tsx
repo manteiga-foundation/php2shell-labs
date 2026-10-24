@@ -19,16 +19,17 @@ export function labelEm(label: string): number {
 }
 
 /** The double ring: a dotted outer ring, the track, and the progress arc that fills with the score. */
-export function Ring({ stage, score, live }: { stage: Stage; score: number | null; live: boolean }) {
+/** `pending`: the host has not answered yet, so no stage word is true; the ring shows a neutral word and no number. */
+export function Ring({ stage, score, live, pending = false }: { stage: Stage; score: number | null; live: boolean; pending?: boolean }) {
   const { t } = useI18n();
-  const offset = C * (1 - Math.max(0, Math.min(100, score ?? 0)) / 100);
-  const word = t.stage.label[stage];
-  const scoreText = score === null ? t.report.ringNoScore : `${score} ${t.report.ringOf}`;
+  const offset = C * (1 - Math.max(0, Math.min(100, pending ? 0 : (score ?? 0))) / 100);
+  const word = pending ? t.report.ringPending : t.stage.label[stage];
+  const scoreText = pending ? t.report.ringScanning : score === null ? t.report.ringNoScore : `${score} ${t.report.ringOf}`;
   return (
     <div
-      className={`ring ${score === null ? 'no-score' : ''}`}
+      className={`ring ${score === null || pending ? 'no-score' : ''} ${pending ? 'pending' : ''}`}
       data-testid="ring"
-      style={{ ['--stage-color' as string]: stageColor(stage), ['--word-em' as string]: labelEm(word).toFixed(2) }}
+      style={{ ['--stage-color' as string]: pending ? 'var(--text-faint)' : stageColor(stage), ['--word-em' as string]: labelEm(word).toFixed(2) }}
       role="img"
       aria-label={t.report.ringAria(word, scoreText)}
     >
@@ -42,7 +43,7 @@ export function Ring({ stage, score, live }: { stage: Stage; score: number | nul
           {word}
         </div>
         <div className="number" data-testid="score">
-          {score ?? ''}
+          {pending ? '' : (score ?? '')}
         </div>
         <div className="of">{live ? t.report.ringScanning : score === null ? t.report.ringNoScore : t.report.ringOf}</div>
       </div>

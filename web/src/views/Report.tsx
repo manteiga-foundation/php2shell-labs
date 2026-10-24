@@ -25,9 +25,10 @@ export function Report({ state, shared, onAnother }: { state: ReportState; share
   const { t, locale } = useI18n();
   const r = t.report;
   const { assessment: a, findings: f } = state;
-  const live = state.status === 'scanning';
-  const safe = SAFE.has(a.stage);
   const settled = state.status === 'done' || state.status === 'error';
+  // On this route anything not settled is live: before the first event the status is still idle, and no word is true yet.
+  const live = !settled;
+  const safe = SAFE.has(a.stage);
   const [dialog, setDialog] = useState(false);
   const [copied, setCopied] = useState(false);
   const step = stepText(t, a.nextStep);
@@ -84,7 +85,7 @@ export function Report({ state, shared, onAnother }: { state: ReportState; share
     <Animator combine manager="stagger">
       <main className="report" data-stage={a.stage} style={{ ['--stage-color' as string]: stageColor(a.stage) }}>
         <aside className="aside">
-          <Ring stage={a.stage} score={a.score} live={live} />
+          <Ring stage={a.stage} score={a.score} live={live} pending={!settled && f.reachable === null} />
           <div className="target-line">
             <span className="nowrap">
               {state.host}
@@ -95,6 +96,11 @@ export function Report({ state, shared, onAnother }: { state: ReportState; share
           <div className={`status-line ${live ? 'live' : ''}`}>
             {live ? r.probesLive(state.probes.length) : state.status === 'error' ? r.stopped : state.ms !== null ? r.probesDone(state.probes.length || 2, state.ms) : r.complete}
           </div>
+          {state.cached && settled && state.startedAt && (
+            <p className="cached-note" data-testid="cached-note">
+              {r.cached(Math.max(1, Math.round((Date.now() - new Date(state.startedAt).getTime()) / 60000)))}
+            </p>
+          )}
         </aside>
 
         <div className="main">

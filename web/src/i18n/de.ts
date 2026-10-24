@@ -99,6 +99,8 @@ export const de: Messages = {
   report: {
     ringOf: 'von 100',
     ringScanning: 'Scan läuft',
+    ringPending: 'PRÜFUNG',
+    cached: (minutes: number) => `Beantwortet aus einem Scan von vor ${minutes} Minuten; Ergebnisse werden 24 Stunden aufbewahrt. Setzen Sie das Validierungshäkchen, um den Host jetzt erneut zu testen.`,
     ringNoScore: 'keine Punktzahl',
     ringAria: (stage: string, score: string) => `${stage}, ${score}`,
     probesLive: (n: number) => `${n} Proben beantwortet`,

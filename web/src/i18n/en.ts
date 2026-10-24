@@ -117,6 +117,8 @@ export const en = {
   report: {
     ringOf: 'of 100',
     ringScanning: 'scanning',
+    ringPending: 'TESTING',
+    cached: (minutes: number) => `Answered from a scan made ${minutes} minutes ago; results are kept for 24 hours. Tick the validation box to test the host again now.`,
     ringNoScore: 'no score',
     ringAria: (stage: string, score: string) => `${stage}, ${score}`,
     probesLive: (n: number) => `${n} probes answered`,

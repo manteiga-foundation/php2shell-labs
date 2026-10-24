@@ -5,6 +5,7 @@ import noPatchFixture from '../web/src/fixtures/no-patch.json';
 import hiddenFixture from '../web/src/fixtures/hidden.json';
 import notPhpFixture from '../web/src/fixtures/not-php.json';
 import type { ScanEvent } from '../engine/scan';
+import type { ScanResult } from '../engine/events';
 
 function replay(fixture: unknown): ReportState[] {
   const f = fixture as { events: unknown[]; result: unknown };
@@ -90,6 +91,15 @@ describe('report model: the live report built from the event stream', () => {
     s = applyEvent(s, { type: 'validation', validation: { verdict: 'not-triggered', baseline: { status: 200, bodyBytes: 10 }, payload: { status: 200, bodyBytes: 10, sentBytes: 48, ms: 950 }, signature: 'alike' } });
     expect(s.validationProgress).toBeNull();
     expect(s.findings.validation?.verdict).toBe('not-triggered');
+  });
+
+  test('a result answered from the cache is marked so, with the time it was made', () => {
+    let s = initialReport();
+    s = applyEvent(s, { type: 'result', result: noPatchFixture.result as unknown as ScanResult });
+    expect(s.cached).toBe(false);
+    s = applyEvent(s, { type: 'saved', id: 'abcdefghijkl', cached: true });
+    expect(s.cached).toBe(true);
+    expect(s.startedAt).toBe(noPatchFixture.result.startedAt);
   });
 
   test('an in-band error ends the report with the message', () => {

@@ -8,7 +8,7 @@ import type { ScanErrorParams } from './i18n/en';
 /** An error carries English words for scripts, and a code with params the page says in the reader's language. */
 export type ErrorEvent = { type: 'error'; error: string; code?: string; params?: ScanErrorParams };
 
-export type StreamEvent = ScanEvent | { type: 'result'; result: ScanResult } | { type: 'saved'; id: string } | ErrorEvent;
+export type StreamEvent = ScanEvent | { type: 'result'; result: ScanResult } | { type: 'saved'; id: string; cached?: boolean } | ErrorEvent;
 
 export interface ProbeRow {
   id: string;
@@ -28,6 +28,8 @@ export interface ReportState {
   validate: boolean;
   /** Where the validation's upload stands while it runs; null before it starts and once the verdict is in. */
   validationProgress: { phase: 'control' | 'payload' | 'answer'; sentBytes: number; totalBytes: number } | null;
+  /** The edge answered from a result under 24 hours old rather than scanning now. */
+  cached: boolean;
   findings: Findings;
   assessment: Assessment;
   probes: ProbeRow[];
@@ -49,6 +51,7 @@ export function initialReport(): ReportState {
     startedAt: null,
     validate: false,
     validationProgress: null,
+    cached: false,
     findings,
     assessment: assess(findings),
     probes: [],
@@ -123,7 +126,7 @@ export function applyEvent(state: ReportState, event: StreamEvent): ReportState 
         validate: event.result.validate,
       };
     case 'saved':
-      return { ...state, shareId: event.id };
+      return { ...state, shareId: event.id, cached: event.cached === true };
     case 'done':
       return { ...state, status: state.status === 'error' ? 'error' : 'done', ms: state.ms ?? event.ms };
     case 'error':

@@ -1641,3 +1641,22 @@ details.tech summary {
   text-underline-offset: 3px;
   white-space: nowrap;
 }
+
+/* Before the host answers: the ring waits in a neutral colour, with no arc and no number. */
+.ring.pending .progress {
+  opacity: 0.25;
+}
+
+.ring.pending .word {
+  letter-spacing: 0.18em;
+}
+
+/* A result answered from the cache says so, under the status line. */
+.cached-note {
+  margin: 10px 0 0;
+  max-width: 300px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-faint);
+  text-align: center;
+}
