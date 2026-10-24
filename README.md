@@ -80,7 +80,7 @@ curl -X POST https://php2shell-labs.taptok-test.workers.dev/api/scan \
 The answer is `{id, url, pdf, cached, result}`; `result.assessment` carries the stage, the score,
 the verdict and the next step. Without the `accept` header the POST streams the scan's events as
 NDJSON. The full description is at `/openapi.json`, a one-screen summary for agents at `/llms.txt`,
-the human page at `/api`. Limits: 20 scans per caller address and 6 per host in any hour, 4
+the human page at `/api`. Limits: 60 scans per caller address and 30 per host in any hour, 12
 validations per caller address in any hour; exposure results under 24 hours old are answered from
 the cache, a consented validation always runs fresh.
 

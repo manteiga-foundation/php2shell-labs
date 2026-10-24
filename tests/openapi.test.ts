@@ -40,7 +40,7 @@ describe('the API description', () => {
   test('llms.txt points at the spec and states the limits in one screen', () => {
     expect(llms).toContain('/openapi.json');
     expect(llms).toContain('/api/scan');
-    expect(llms).toMatch(/20 scans/);
+    expect(llms).toMatch(/60 scans/);
     expect(llms.split('\n').length).toBeLessThan(60);
   });
 });

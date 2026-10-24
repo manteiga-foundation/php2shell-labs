@@ -15,7 +15,7 @@ that changes it; `AGENTS.md` stays the contract.
   by the megabyte while the validation uploads; the command line with the terminal renderer;
   the PDF pages (`report-html.ts`).
 - Edge (`worker/`): validation with the engine's parser, DNS-over-HTTPS resolution and the refusal
-  list again, rate limits per caller, per host and per caller for validations (D1 counters), the
+  list again, rate limits per caller (60/h), per host (30/h) and per caller for validations (12/h) (D1 counters), the
   24 h exposure cache that never serves a consented validation, streaming pass-through with the
   share id appended, shared pages with rewritten previews and noindex, the one-answer API on POST
   with `Accept: application/json` and on GET, the PDF route cached per id, metrics, sitemap, the

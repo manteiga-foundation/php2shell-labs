@@ -20,7 +20,7 @@ The exposure test makes one ordinary visit to the host you name plus PHP's credi
 
 ## Limits
 
-- 20 scans per caller address and 6 per host in any hour; 4 validations per caller address in any hour; 429 with Retry-After.
+- 60 scans per caller address and 30 per host in any hour; 12 validations per caller address in any hour; 429 with Retry-After.
 - Exposure results under 24 hours old are answered from cache (cached: true); a consented validation always runs fresh.
 - Public hosts on ports 80 and 443 only; private, loopback and link-local addresses are refused.
 - CORS open: Access-Control-Allow-Origin: *.

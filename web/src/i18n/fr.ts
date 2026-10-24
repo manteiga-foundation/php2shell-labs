@@ -54,7 +54,7 @@ export const fr: Messages = {
       },
       {
         q: 'Que fait la validation de l’exploit, et pourquoi est-elle désactivée par défaut\u00a0?',
-        a: 'Deux requêtes POST\u00a0: une petite qui atteint l’application, et une volumineuse (environ 48 Mo), envoyée par morceaux, qui pousse PHP au-delà de sa limite de mémoire pendant le démarrage de la requête, exactement la condition dans laquelle réside la faille. Si l’hôte répond à la requête volumineuse par un succès vide que l’application n’a jamais écrit, la condition est reproduite. Aucun code d’exploitation n’est envoyé et rien ne s’exécute sur l’hôte\u00a0; il s’agit tout de même d’une requête volumineuse vers le serveur d’un tiers, elle ne s’exécute donc qu’avec votre consentement, et quatre fois par heure par appelant.',
+        a: 'Deux requêtes POST\u00a0: une petite qui atteint l’application, et une volumineuse (environ 48 Mo), envoyée par morceaux, qui pousse PHP au-delà de sa limite de mémoire pendant le démarrage de la requête, exactement la condition dans laquelle réside la faille. Si l’hôte répond à la requête volumineuse par un succès vide que l’application n’a jamais écrit, la condition est reproduite. Aucun code d’exploitation n’est envoyé et rien ne s’exécute sur l’hôte\u00a0; il s’agit tout de même d’une requête volumineuse vers le serveur d’un tiers, elle ne s’exécute donc qu’avec votre consentement, et douze fois par heure par appelant.',
       },
       {
         q: 'Mon hôte est Masqué. Est-ce une bonne chose\u00a0?',
@@ -74,7 +74,7 @@ export const fr: Messages = {
       },
       {
         q: 'Des scripts et d’autres services peuvent-ils l’utiliser\u00a0?',
-        a: 'Oui, gratuitement et sans clé\u00a0: [l’API](/api) répond par un objet JSON par analyse, avec les liens de partage et du PDF. Vingt analyses par appelant et six par hôte en une heure\u00a0; les validations exigent `validate: true` et sont limitées à quatre par appelant et par heure.',
+        a: 'Oui, gratuitement et sans clé\u00a0: [l’API](/api) répond par un objet JSON par analyse, avec les liens de partage et du PDF. Soixante analyses par appelant et trente par hôte en une heure\u00a0; les validations exigent `validate: true` et sont limitées à douze par appelant et par heure.',
       },
     ],
   },

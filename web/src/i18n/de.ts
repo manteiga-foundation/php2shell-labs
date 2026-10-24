@@ -52,7 +52,7 @@ export const de: Messages = {
       },
       {
         q: 'Was macht die Exploit-Validierung, und warum ist sie standardmäßig aus?',
-        a: 'Zwei POST-Anfragen: eine kleine, die die Anwendung erreicht, und eine große (etwa 48 MB) Chunked-Anfrage, die PHP beim Start der Anfrage über sein Speicherlimit treibt, genau der Zustand, in dem die Schwachstelle liegt. Antwortet der Host auf die große Anfrage mit einem leeren Erfolg, den die Anwendung nie geschrieben hat, ist der Zustand reproduziert. Es wird kein Exploit-Code gesendet, und auf dem Host läuft nichts; dennoch ist es eine große Anfrage an einen fremden Server, daher läuft sie nur mit Ihrer Zustimmung und viermal pro Stunde je Aufrufer.',
+        a: 'Zwei POST-Anfragen: eine kleine, die die Anwendung erreicht, und eine große (etwa 48 MB) Chunked-Anfrage, die PHP beim Start der Anfrage über sein Speicherlimit treibt, genau der Zustand, in dem die Schwachstelle liegt. Antwortet der Host auf die große Anfrage mit einem leeren Erfolg, den die Anwendung nie geschrieben hat, ist der Zustand reproduziert. Es wird kein Exploit-Code gesendet, und auf dem Host läuft nichts; dennoch ist es eine große Anfrage an einen fremden Server, daher läuft sie nur mit Ihrer Zustimmung und zwölfmal pro Stunde je Aufrufer.',
       },
       {
         q: 'Mein Host zeigt Verborgen. Ist das gut?',
@@ -72,7 +72,7 @@ export const de: Messages = {
       },
       {
         q: 'Können Skripte und andere Dienste das nutzen?',
-        a: 'Ja, kostenlos und ohne Schlüssel: [Die API](/api) antwortet mit einem JSON-Objekt pro Scan, samt Freigabe- und PDF-Link. Zwanzig Scans pro Aufrufer und sechs pro Host in einer Stunde; Validierungen brauchen `validate: true` und sind auf vier pro Aufrufer und Stunde begrenzt.',
+        a: 'Ja, kostenlos und ohne Schlüssel: [Die API](/api) antwortet mit einem JSON-Objekt pro Scan, samt Freigabe- und PDF-Link. Sechzig Scans pro Aufrufer und dreißig pro Host in einer Stunde; Validierungen brauchen `validate: true` und sind auf zwölf pro Aufrufer und Stunde begrenzt.',
       },
     ],
   },

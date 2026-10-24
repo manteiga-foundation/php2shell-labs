@@ -65,7 +65,7 @@ curl -X POST ${ORIGIN}/api/scan \\
       <section className="section" data-testid="api-limits">
         <h2>Limits and conduct</h2>
         <ul className="plain">
-          <li>20 scans per caller address and 6 per host in any hour; 4 validations per caller address in any hour. Over the limit: 429 with Retry-After in seconds.</li>
+          <li>60 scans per caller address and 30 per host in any hour; 12 validations per caller address in any hour. Over the limit: 429 with Retry-After in seconds.</li>
           <li>An exposure result under 24 hours old is answered from cache (cached: true). A consented validation always runs fresh.</li>
           <li>Public hosts on ports 80 and 443 only. Private, loopback, link-local and multicast addresses are refused at resolution, before any connection is made.</li>
           <li>CORS is open: Access-Control-Allow-Origin: * on every /api response, so a page on any origin can call it.</li>

@@ -311,7 +311,7 @@ describe('view 3: the private metrics view', () => {
     await see(page.getByTestId('api-scan'), /Accept: application\/json/);
     await see(page.getByTestId('api-result'), /GET \/api\/result\//);
     await see(page.getByTestId('api-report'), /GET \/api\/report\//);
-    await see(page.getByTestId('api-limits'), /4 validations/);
+    await see(page.getByTestId('api-limits'), /12 validations/);
     expect(await page.getByRole('link', { name: 'openapi.json' }).getAttribute('href')).toBe('/openapi.json');
     expect(await page.getByRole('link', { name: 'llms.txt' }).getAttribute('href')).toBe('/llms.txt');
     expect(errors).toEqual([]);

@@ -52,7 +52,7 @@ export const es: Messages = {
       },
       {
         q: '¿Qué hace la validación del exploit y por qué está desactivada por defecto?',
-        a: 'Dos peticiones POST: una pequeña que llega a la aplicación y una grande (unos 48 MB), enviada por fragmentos, que lleva a PHP más allá de su límite de memoria durante el arranque de la petición, exactamente la condición en la que reside la vulnerabilidad. Si el host responde a la petición grande con un éxito vacío que la aplicación nunca escribió, la condición queda reproducida. No se envía código de exploit y nada se ejecuta en el host; aun así, es una petición grande al servidor de otra persona, por lo que se ejecuta solo con su consentimiento y cuatro veces por hora por cliente.',
+        a: 'Dos peticiones POST: una pequeña que llega a la aplicación y una grande (unos 48 MB), enviada por fragmentos, que lleva a PHP más allá de su límite de memoria durante el arranque de la petición, exactamente la condición en la que reside la vulnerabilidad. Si el host responde a la petición grande con un éxito vacío que la aplicación nunca escribió, la condición queda reproducida. No se envía código de exploit y nada se ejecuta en el host; aun así, es una petición grande al servidor de otra persona, por lo que se ejecuta solo con su consentimiento y doce veces por hora por cliente.',
       },
       {
         q: 'Mi host aparece como Oculto. ¿Es bueno?',
@@ -72,7 +72,7 @@ export const es: Messages = {
       },
       {
         q: '¿Pueden usarlo scripts y otros servicios?',
-        a: 'Sí, gratis y sin clave: [la API](/api) responde con un objeto JSON por análisis, con los enlaces para compartir y al PDF. Veinte análisis por cliente y seis por host en una hora; las validaciones requieren `validate: true` y se limitan a cuatro por cliente y hora.',
+        a: 'Sí, gratis y sin clave: [la API](/api) responde con un objeto JSON por análisis, con los enlaces para compartir y al PDF. Sesenta análisis por cliente y treinta por host en una hora; las validaciones requieren `validate: true` y se limitan a doce por cliente y hora.',
       },
     ],
   },

@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import worker, { type Env } from '../worker/src/index';
 import { SCAN_FIXTURES } from '../web/src/fixtures';
 import { MESSAGES } from '../web/src/i18n/messages';
+import { RATE_LIMITS } from '../worker/src/policy';
 
 const ORIGIN = 'https://php2shell-labs.taptok-test.workers.dev';
 
@@ -113,7 +114,7 @@ describe('POST /api/scan', () => {
   });
 
   test('validations have their own hourly limit per caller, and a 429 names it by code', async () => {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < RATE_LIMITS.validation.max; i++) {
       const res = await scan({ host: `hidden.example`, validate: true });
       expect(res.status).toBe(200);
       await res.text();

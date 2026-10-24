@@ -8,11 +8,11 @@ import { MESSAGES } from '../../web/src/i18n/messages';
 
 export const RATE_LIMITS = {
   /** Per caller (client IP): a generous burst, then a wait. */
-  caller: { max: 20, windowS: 3600 },
+  caller: { max: 60, windowS: 3600 },
   /** Per target host: nobody gets to hammer a third party through us. */
-  host: { max: 6, windowS: 3600 },
+  host: { max: 30, windowS: 3600 },
   /** Per caller, consented validations: each one is a 48 MB request to someone else's server. */
-  validation: { max: 4, windowS: 3600 },
+  validation: { max: 12, windowS: 3600 },
 } as const;
 
 export type RateKind = keyof typeof RATE_LIMITS;

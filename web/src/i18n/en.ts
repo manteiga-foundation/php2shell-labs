@@ -86,7 +86,7 @@ export const en = {
       },
       {
         q: 'What does the exploit validation do, and why is it off by default?',
-        a: 'Two posted requests: a small one that reaches the application, and one large (about 48 MB) chunked request that pushes PHP past its memory limit during request startup, the exact condition the flaw lives in. If the host answers the large request with an empty success the application never wrote, the condition is reproduced. No exploit code is sent and nothing runs on the host; still, it is a large request to someone else\u2019s server, so it runs only with your consent, and four times an hour per caller.',
+        a: 'Two posted requests: a small one that reaches the application, and one large (about 48 MB) chunked request that pushes PHP past its memory limit during request startup, the exact condition the flaw lives in. If the host answers the large request with an empty success the application never wrote, the condition is reproduced. No exploit code is sent and nothing runs on the host; still, it is a large request to someone else\u2019s server, so it runs only with your consent, and twelve times an hour per caller.',
       },
       {
         q: 'My host says Hidden. Is that good?',
@@ -106,7 +106,7 @@ export const en = {
       },
       {
         q: 'Can scripts and other services use this?',
-        a: 'Yes, free and without a key: [the API](/api) answers one JSON object per scan, with the share and PDF links. Twenty scans per caller and six per host in an hour; validations need `validate: true` and are limited to four per caller per hour.',
+        a: 'Yes, free and without a key: [the API](/api) answers one JSON object per scan, with the share and PDF links. Sixty scans per caller and thirty per host in an hour; validations need `validate: true` and are limited to twelve per caller per hour.',
       },
     ],
   },

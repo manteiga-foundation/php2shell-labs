@@ -52,7 +52,7 @@ export const pt: Messages = {
       },
       {
         q: 'O que a validação do exploit faz, e por que vem desativada por padrão?',
-        a: 'Duas requisições POST: uma pequena, que chega à aplicação, e uma grande (cerca de 48 MB), em transferência fragmentada, que leva o PHP além do seu limite de memória durante a inicialização da requisição, exatamente a condição em que a falha reside. Se o host responde à requisição grande com um sucesso vazio que a aplicação nunca escreveu, a condição foi reproduzida. Nenhum código de exploit é enviado e nada é executado no host; ainda assim, trata-se de uma requisição grande ao servidor de outra pessoa, por isso ela só é executada com o seu consentimento, e quatro vezes por hora por cliente.',
+        a: 'Duas requisições POST: uma pequena, que chega à aplicação, e uma grande (cerca de 48 MB), em transferência fragmentada, que leva o PHP além do seu limite de memória durante a inicialização da requisição, exatamente a condição em que a falha reside. Se o host responde à requisição grande com um sucesso vazio que a aplicação nunca escreveu, a condição foi reproduzida. Nenhum código de exploit é enviado e nada é executado no host; ainda assim, trata-se de uma requisição grande ao servidor de outra pessoa, por isso ela só é executada com o seu consentimento, e doze vezes por hora por cliente.',
       },
       {
         q: 'Meu host aparece como Oculto. Isso é bom?',
@@ -72,7 +72,7 @@ export const pt: Messages = {
       },
       {
         q: 'Scripts e outros serviços podem usar isto?',
-        a: 'Sim, de graça e sem chave: [a API](/api) responde com um objeto JSON por análise, com os links de compartilhamento e do PDF. Vinte análises por cliente e seis por host a cada hora; as validações exigem `validate: true` e estão limitadas a quatro por cliente por hora.',
+        a: 'Sim, de graça e sem chave: [a API](/api) responde com um objeto JSON por análise, com os links de compartilhamento e do PDF. Sessenta análises por cliente e trinta por host a cada hora; as validações exigem `validate: true` e estão limitadas a doze por cliente por hora.',
       },
     ],
   },
