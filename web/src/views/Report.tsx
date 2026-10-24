@@ -85,7 +85,7 @@ export function Report({ state, shared, onAnother }: { state: ReportState; share
     <Animator combine manager="stagger">
       <main className="report" data-stage={a.stage} style={{ ['--stage-color' as string]: stageColor(a.stage) }}>
         <aside className="aside">
-          <Ring stage={a.stage} score={a.score} live={live} pending={!settled && f.reachable === null} />
+          <Ring stage={a.stage} score={a.score} live={live} neutral={f.reachable !== null ? null : state.status === 'error' ? r.ringNotRun : !settled ? r.ringPending : null} />
           <div className="target-line">
             <span className="nowrap">
               {state.host}

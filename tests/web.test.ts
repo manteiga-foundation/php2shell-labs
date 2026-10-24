@@ -214,6 +214,7 @@ describe('view 2: the live report', () => {
     const text = (await page.locator('main').textContent()) ?? '';
     expect(text).not.toMatch(/Unreachable|UNREACHABLE|No web server answered|complete/i);
     await see(page.getByRole('heading', { level: 1 }), /not run/i, 10000); // the refusal, once it arrives
+    await see(page.getByTestId('stage-word'), exact('NOT RUN')); // never UNREACHABLE for a host that was not tried
     await page.context().close();
   });
 
@@ -407,14 +408,27 @@ describe('languages: detected, chosen, remembered', () => {
     for (const prefix of ['', '/de', '/es', '/fr', '/pt', '/ja'] as const) {
       const locale = prefix === '' ? 'en' : (prefix.slice(1) as keyof typeof MESSAGES);
       const labels = MESSAGES[locale].stage.label;
-      // The refused scan shows the unreachable word; the other words are measured by swapping the demo fixture.
+      // The refused scan shows the not-run word (the host was never tried); the stage words are measured by swapping the demo fixture.
+      const notRun = MESSAGES[locale].report.ringNotRun;
       await page.goto(`${vite.url}${prefix}/scan?host=example.com`);
-      await see(page.getByTestId('stage-word'), exact(labels.unreachable));
+      await see(page.getByTestId('stage-word'), exact(notRun));
+      expect({ locale, word: notRun, ...((await ringFit(page)) as { inside: boolean }) }).toEqual({ locale, word: notRun, inside: true });
+      await page.goto(`${vite.url}${prefix}/scan?host=x.example&demo=unreachable`);
+      await see(page.getByTestId('stage-word'), exact(labels.unreachable), 15000);
       expect({ locale, word: labels.unreachable, ...((await ringFit(page)) as { inside: boolean }) }).toEqual({ locale, word: labels.unreachable, inside: true });
-      // The waiting word, shown before the host answers, must fit too.
+      // The waiting word, shown before the host answers, must fit too: a route that answers late renders it for real.
       const pending = MESSAGES[locale].report.ringPending;
-      await page.evaluate(`document.querySelector('[data-testid="stage-word"]').textContent = ${JSON.stringify(pending)}`);
+      await page.unroute('**/api/scan');
+      await page.route('**/api/scan', async (route) => {
+        await new Promise((r) => setTimeout(r, 1500));
+        // The test may have moved on by then; a route that is gone is not a failure.
+        await route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: 'busy', code: 'engine-busy' }) }).catch(() => undefined);
+      });
+      await page.goto(`${vite.url}${prefix}/scan?host=slow.example`);
+      await see(page.getByTestId('stage-word'), exact(pending));
       expect({ locale, word: pending, ...((await ringFit(page)) as { inside: boolean }) }).toEqual({ locale, word: pending, inside: true });
+      await page.unroute('**/api/scan');
+      await page.route('**/api/scan', (route) => route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: 'busy', code: 'engine-busy' }) }));
       for (const demo of ['no-patch', 'not-affected'] as const) {
         const fixture = demo === 'not-affected' ? 'protected' : demo;
         await page.goto(`${vite.url}${prefix}/scan?host=x.example&demo=${fixture}`);
@@ -428,5 +442,5 @@ describe('languages: detected, chosen, remembered', () => {
     }
     expect(errors).toEqual([]);
     await page.context().close();
-  });
+  }, 90000);
 });

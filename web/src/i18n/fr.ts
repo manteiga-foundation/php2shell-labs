@@ -102,6 +102,7 @@ export const fr: Messages = {
     ringOf: 'sur 100',
     ringScanning: 'analyse',
     ringPending: 'EN COURS',
+    ringNotRun: 'NON LANCÉ',
     cached: (minutes: number) => `Réponse issue d\u2019une analyse faite il y a ${minutes} minutes\u00a0; les résultats sont conservés 24 heures. Cochez la case de validation pour tester l\u2019hôte à nouveau maintenant.`,
     ringNoScore: 'sans score',
     ringAria: (stage: string, score: string) => `${stage}, ${score}`,

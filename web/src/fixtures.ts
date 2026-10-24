@@ -7,6 +7,7 @@ import hidden from './fixtures/hidden.json';
 import noPatch from './fixtures/no-patch.json';
 import notPhp from './fixtures/not-php.json';
 import protectedHost from './fixtures/protected.json';
+import unreachable from './fixtures/unreachable.json';
 
 export interface ScanFixture {
   events: ScanEvent[];
@@ -19,6 +20,7 @@ export const SCAN_FIXTURES: Record<string, ScanFixture> = {
   hidden: hidden as unknown as ScanFixture,
   'not-php': notPhp as unknown as ScanFixture,
   protected: protectedHost as unknown as ScanFixture,
+  unreachable: unreachable as unknown as ScanFixture,
 };
 
 export const FIXTURE_NAMES = Object.keys(SCAN_FIXTURES);

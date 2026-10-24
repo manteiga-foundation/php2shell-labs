@@ -19,11 +19,12 @@ export function labelEm(label: string): number {
 }
 
 /** The double ring: a dotted outer ring, the track, and the progress arc that fills with the score. */
-/** `pending`: the host has not answered yet, so no stage word is true; the ring shows a neutral word and no number. */
-export function Ring({ stage, score, live, pending = false }: { stage: Stage; score: number | null; live: boolean; pending?: boolean }) {
+/** `neutral`: no stage word is true (the host has not answered yet, or the scan was refused before it was tried); the ring shows this word instead, with no arc and no number. */
+export function Ring({ stage, score, live, neutral = null }: { stage: Stage; score: number | null; live: boolean; neutral?: string | null }) {
   const { t } = useI18n();
+  const pending = neutral !== null;
   const offset = C * (1 - Math.max(0, Math.min(100, pending ? 0 : (score ?? 0))) / 100);
-  const word = pending ? t.report.ringPending : t.stage.label[stage];
+  const word = neutral ?? t.stage.label[stage];
   const scoreText = pending ? t.report.ringScanning : score === null ? t.report.ringNoScore : `${score} ${t.report.ringOf}`;
   return (
     <div

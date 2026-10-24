@@ -1,0 +1,115 @@
+{
+  "events": [
+    {
+      "type": "start",
+      "target": {
+        "host": "unreachable.example",
+        "port": 443
+      },
+      "address": "203.0.113.10",
+      "startedAt": "2026-10-24T00:13:24.093Z",
+      "validate": false
+    },
+    {
+      "type": "probe",
+      "id": "home",
+      "label": "One ordinary visit",
+      "answer": "error",
+      "detail": "no answer",
+      "ms": 1
+    },
+    {
+      "type": "assessment",
+      "assessment": {
+        "stage": "unreachable",
+        "score": null,
+        "verdict": "No web server answered at this address.",
+        "nextStep": {
+          "id": "check-address",
+          "title": "Check the address",
+          "detail": "No web server answered at this host and port. Check the name, and that the port is open to the Internet."
+        },
+        "version": {
+          "status": "unknown",
+          "text": null,
+          "branch": null,
+          "fixedRelease": null,
+          "eol": null
+        },
+        "validation": {
+          "status": "not-run",
+          "signature": null
+        },
+        "foundations": {
+          "reachable": false,
+          "phpPresent": null,
+          "versionDisclosed": null,
+          "supportedBranch": null
+        },
+        "notes": [],
+        "points": {
+          "stage": 0
+        }
+      }
+    },
+    {
+      "type": "done",
+      "ms": 2
+    }
+  ],
+  "result": {
+    "target": {
+      "host": "unreachable.example",
+      "port": 443
+    },
+    "address": "203.0.113.10",
+    "startedAt": "2026-10-24T00:13:24.093Z",
+    "ms": 2,
+    "validate": false,
+    "findings": {
+      "reachable": false,
+      "status": null,
+      "serverSoftware": null,
+      "poweredBy": null,
+      "version": null,
+      "versionText": null,
+      "egg": "untested",
+      "signs": [],
+      "validation": null,
+      "errors": [
+        "home: unreachable"
+      ]
+    },
+    "assessment": {
+      "stage": "unreachable",
+      "score": null,
+      "verdict": "No web server answered at this address.",
+      "nextStep": {
+        "id": "check-address",
+        "title": "Check the address",
+        "detail": "No web server answered at this host and port. Check the name, and that the port is open to the Internet."
+      },
+      "version": {
+        "status": "unknown",
+        "text": null,
+        "branch": null,
+        "fixedRelease": null,
+        "eol": null
+      },
+      "validation": {
+        "status": "not-run",
+        "signature": null
+      },
+      "foundations": {
+        "reachable": false,
+        "phpPresent": null,
+        "versionDisclosed": null,
+        "supportedBranch": null
+      },
+      "notes": [],
+      "points": {
+        "stage": 0
+      }
+    }
+  }
+}

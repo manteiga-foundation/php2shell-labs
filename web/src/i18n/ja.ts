@@ -100,6 +100,7 @@ export const ja: Messages = {
     ringOf: '/ 100',
     ringScanning: '診断中',
     ringPending: '検査中',
+    ringNotRun: '未実行',
     cached: (minutes: number) => `${minutes} 分前のスキャン結果から回答しました。結果は 24 時間保存されます。今すぐ再テストするには検証のチェックを入れてください。`,
     ringNoScore: 'スコアなし',
     ringAria: (stage: string, score: string) => `${stage}、${score}`,

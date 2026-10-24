@@ -118,6 +118,7 @@ export const en = {
     ringOf: 'of 100',
     ringScanning: 'scanning',
     ringPending: 'TESTING',
+    ringNotRun: 'NOT RUN',
     cached: (minutes: number) => `Answered from a scan made ${minutes} minutes ago; results are kept for 24 hours. Tick the validation box to test the host again now.`,
     ringNoScore: 'no score',
     ringAria: (stage: string, score: string) => `${stage}, ${score}`,

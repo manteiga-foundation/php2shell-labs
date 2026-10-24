@@ -100,6 +100,7 @@ export const es: Messages = {
     ringOf: 'de 100',
     ringScanning: 'analizando',
     ringPending: 'PROBANDO',
+    ringNotRun: 'SIN EJECUTAR',
     cached: (minutes: number) => `Respondido con un análisis hecho hace ${minutes} minutos; los resultados se conservan 24 horas. Marque la casilla de validación para probar el host de nuevo ahora.`,
     ringNoScore: 'sin puntuación',
     ringAria: (stage: string, score: string) => `${stage}, ${score}`,
