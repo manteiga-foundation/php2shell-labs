@@ -42,7 +42,7 @@ curl -X POST ${ORIGIN}/api/scan \\
   }
 }`}</pre>
         <p>
-          The stream form, <span className="mono">application/x-ndjson</span>, carries one event per line: <span className="mono">start</span>, <span className="mono">fingerprint</span> (what the host said of itself), one <span className="mono">probe</span> per question, <span className="mono">validation</span> when consented, <span className="mono">result</span> (the same object as above) and <span className="mono">saved</span> (the id). Partial findings can be assessed as they arrive; the page does exactly that to make the ring climb.
+          The stream form, <span className="mono">application/x-ndjson</span>, carries one event per line: <span className="mono">start</span>, <span className="mono">fingerprint</span> (what the host said of itself), one <span className="mono">probe</span> per question, <span className="mono">progress</span> lines while a consented 48 MB request uploads (phase, sentBytes, totalBytes), <span className="mono">validation</span> when consented, <span className="mono">result</span> (the same object as above) and <span className="mono">saved</span> (the id). Partial findings can be assessed as they arrive; the page does exactly that to make the ring climb.
         </p>
       </section>
 

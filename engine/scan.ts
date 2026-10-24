@@ -71,7 +71,12 @@ export async function scan(target: Target, options: ScanOptions = {}): Promise<S
   const phpPresent = fp.ok && (fp.version !== null || fp.egg || fp.signs.length > 0 || (fp.poweredBy !== null && /php/i.test(fp.poweredBy)));
   if (validate && phpPresent) {
     const t1 = performance.now();
-    const v = await runValidation(target.host, target.port, tls, { address: resolved.address, baselineBytes: options.baselineBytes, payloadBytes: options.payloadBytes });
+    const v = await runValidation(target.host, target.port, tls, {
+      address: resolved.address,
+      baselineBytes: options.baselineBytes,
+      payloadBytes: options.payloadBytes,
+      onProgress: (p) => onEvent({ type: 'progress', id: 'validation', phase: p.phase, sentBytes: p.sentBytes, totalBytes: p.totalBytes, ms: since(t1) }),
+    });
     if (!v.ok) {
       findings.errors.push(`validation: ${v.error}`);
       onEvent({ type: 'probe', id: 'validation', label: 'Exploit validation', answer: 'error', detail: v.error === 'timeout' ? 'the large request timed out' : 'the host dropped the connection', ms: since(t1) });

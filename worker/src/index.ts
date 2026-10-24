@@ -150,8 +150,8 @@ async function scanRoute(request: Request, env: Env, ctx: ExecutionContext): Pro
     .first<{ id: string; created_at: number; result: string }>();
   if (cached && cacheServes({ requestValidate: validate, createdAtMs: cached.created_at, nowMs: Date.now() })) {
     ctx.waitUntil(
-      env.DB.prepare('INSERT INTO scans (id, host, port, address, stage, score, ms, created_at, result, country, referrer, client, cache_hit, validate) SELECT ?, host, port, address, stage, score, ms, ?, result, ?, ?, ?, 1, validate FROM scans WHERE id = ?')
-        .bind(newShareId(), Date.now(), country, referrer, 'web', cached.id)
+      env.DB.prepare('INSERT INTO scans (id, host, port, address, stage, score, ms, created_at, result, country, referrer, client, cache_hit, validate) SELECT ?, host, port, address, stage, score, ms, ?, result, ?, ?, ?, 1, ? FROM scans WHERE id = ?')
+        .bind(newShareId(), Date.now(), country, referrer, 'web', validate ? 1 : 0, cached.id)
         .run(),
     );
     const lines = [JSON.stringify({ type: 'result', result: JSON.parse(cached.result) }), JSON.stringify({ type: 'saved', id: cached.id, cached: true })];

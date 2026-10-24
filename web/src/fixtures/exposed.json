@@ -7,7 +7,7 @@
         "port": 443
       },
       "address": "203.0.113.10",
-      "startedAt": "2026-10-23T22:56:34.187Z",
+      "startedAt": "2026-10-23T23:55:00.751Z",
       "validate": false
     },
     {
@@ -81,7 +81,7 @@
     },
     {
       "type": "done",
-      "ms": 1
+      "ms": 2
     }
   ],
   "result": {
@@ -90,8 +90,8 @@
       "port": 443
     },
     "address": "203.0.113.10",
-    "startedAt": "2026-10-23T22:56:34.187Z",
-    "ms": 1,
+    "startedAt": "2026-10-23T23:55:00.751Z",
+    "ms": 2,
     "validate": false,
     "findings": {
       "reachable": true,

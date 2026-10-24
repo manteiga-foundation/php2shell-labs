@@ -35,7 +35,7 @@
             "description": "The scan.",
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/ScanAnswer" } },
-              "application/x-ndjson": { "schema": { "type": "string", "description": "One JSON event per line: {type: 'start'|'fingerprint'|'probe'|'validation'|'assessment'|'done'|'result'|'saved'|'error', ...}. The `result` event carries a ScanResult; `saved` carries the share id." } }
+              "application/x-ndjson": { "schema": { "type": "string", "description": "One JSON event per line: {type: 'start'|'fingerprint'|'probe'|'progress'|'validation'|'assessment'|'done'|'result'|'saved'|'error', ...}. Consented scans stream `progress` events while the large request uploads (phase control|payload|answer, sentBytes, totalBytes). The `result` event carries a ScanResult; `saved` carries the share id." } }
             }
           },
           "400": { "description": "Not a public host, an unsupported port, or malformed input.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },

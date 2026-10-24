@@ -11,7 +11,7 @@ The exposure test makes one ordinary visit to the host you name plus PHP's credi
   Returns {id, url, pdf, cached, result}; result.assessment has stage, score, verdict, nextStep.
 - Consent: "validate": true (or &validate=1 on GET) runs the exploit validation. Skipped when nothing answered as PHP.
 - Live events: POST /api/scan without that Accept header streams application/x-ndjson
-  (start, fingerprint, probe..., validation, assessment, done, result, saved).
+  (start, fingerprint, probe..., progress while the 48 MB request uploads, validation, assessment, done, result, saved).
 - Stored result: GET /api/result/{id} (never changes).
 - PDF report: GET /api/report/{id}.pdf (five pages; the first after a quiet spell may take 20 s).
 - Human page: https://php2shell-labs.taptok-test.workers.dev/r/{id} (unlisted, Open Graph preview).

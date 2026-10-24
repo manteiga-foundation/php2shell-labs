@@ -31,6 +31,26 @@ export function Report({ state, shared, onAnother }: { state: ReportState; share
   const [dialog, setDialog] = useState(false);
   const [copied, setCopied] = useState(false);
   const step = stepText(t, a.nextStep);
+  const mb = (bytes: number) => Math.round(bytes / 1_048_576);
+  const progress = state.validationProgress;
+  const validationFailed = state.probes.some((p) => p.id === 'validation' && p.answer === 'error');
+  // The validation's sentence of its own: what it did, what it means, what to do; only where it matters.
+  const banner: { tone: 'warn' | 'calm' | 'dim'; text: string; retest?: string } | null = (() => {
+    if (!settled || state.status === 'error') return null;
+    const v = f.validation;
+    if (v) {
+      if (v.verdict === 'triggered') {
+        return EXPOSED.has(a.stage) || a.stage === 'hidden' ? { tone: 'warn', text: r.validation.banner.reproduced } : { tone: 'warn', text: r.notes['validation-disagrees']?.('') ?? '' };
+      }
+      return { tone: 'calm', text: r.validation.banner.notReproduced };
+    }
+    if (state.validate && validationFailed) return { tone: 'dim', text: r.validation.banner.failed };
+    if (!state.validate && (EXPOSED.has(a.stage) || a.stage === 'hidden') && !shared) {
+      const hostQuery = `${state.host ?? ''}${state.port && state.port !== 443 ? `:${state.port}` : ''}`;
+      return { tone: 'dim', text: r.validation.banner.notRun, retest: localePath(locale, `/scan?host=${encodeURIComponent(hostQuery)}&validate=1`) };
+    }
+    return null;
+  })();
 
   // A shared link opens in the language it was shared in.
   const shareUrl = state.shareId ? `${window.location.origin}${localePath(locale, `/r/${state.shareId}`)}` : null;
@@ -91,6 +111,29 @@ export function Report({ state, shared, onAnother }: { state: ReportState; share
               ) : (
                 <p className="verdict" data-testid="verdict">
                   {live ? r.liveVerdict : r.verdict[a.stage]}
+                </p>
+              )}
+              {live && state.validate && progress && (
+                <div className="validation-progress" data-testid="validation-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.phase === 'control' ? 0 : Math.round((progress.sentBytes / progress.totalBytes) * 100)} aria-label={r.validation.progress.title}>
+                  <div className="label">{r.validation.progress.title}</div>
+                  <div className="bar">
+                    <span style={{ width: `${progress.phase === 'control' ? 2 : Math.max(2, Math.round((progress.sentBytes / progress.totalBytes) * 100))}%` }} className={progress.phase === 'answer' ? 'waiting' : ''} />
+                  </div>
+                  <div className="phase">
+                    {progress.phase === 'control' ? r.validation.progress.control : progress.phase === 'payload' ? r.validation.progress.payload(mb(progress.sentBytes), mb(progress.totalBytes)) : r.validation.progress.answer}
+                  </div>
+                </div>
+              )}
+              {banner && (
+                <p className={`validation-banner ${banner.tone}`} data-testid="validation-banner">
+                  <span className="lead">{r.validation.title.split(' ·')[0]}</span>
+                  {banner.text.split(/(`[^`]+`)/).map((part, i) => (part.startsWith('`') ? <code key={i}>{part.slice(1, -1)}</code> : part))}
+                  {banner.retest && (
+                    <>
+                      {' '}
+                      <a href={banner.retest}>{r.validation.banner.retest}</a>
+                    </>
+                  )}
                 </p>
               )}
               {settled && state.status !== 'error' && (

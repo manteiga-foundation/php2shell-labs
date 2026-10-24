@@ -50,6 +50,27 @@ describe('validate (the exploit validation)', () => {
     expect(v.signature).toContain('401');
   });
 
+  test('reports progress as it uploads: the control, then the large request by the megabyte, then the wait for the answer', async () => {
+    const s = oomFixture(2 * 1024 * 1024);
+    servers.push(s);
+    const progress: { phase: string; sentBytes: number; totalBytes: number }[] = [];
+    const v = await validate('127.0.0.1', s.port, false, {
+      baselineBytes: 512 * 1024,
+      payloadBytes: 3 * 1024 * 1024,
+      timeoutMs: 15000,
+      onProgress: (p) => progress.push(p),
+    });
+    expect(v.ok).toBe(true);
+    const phases = progress.map((p) => p.phase);
+    expect(phases[0]).toBe('control');
+    expect(phases.filter((p) => p === 'payload').length).toBeGreaterThanOrEqual(3); // one per megabyte at least
+    expect(phases.at(-1)).toBe('answer');
+    const payloads = progress.filter((p) => p.phase === 'payload');
+    expect(payloads.every((p) => p.totalBytes === 3 * 1024 * 1024)).toBe(true);
+    expect(payloads.at(-1)?.sentBytes).toBe(3 * 1024 * 1024);
+    expect(payloads.map((p) => p.sentBytes)).toEqual([...payloads.map((p) => p.sentBytes)].sort((a, b) => a - b));
+  });
+
   test('a host that answers the large body like the small one is not triggered', async () => {
     const s = healthyFixture();
     servers.push(s);

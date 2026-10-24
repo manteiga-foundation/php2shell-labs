@@ -49,7 +49,13 @@ describe('scan against the HTTP fixture', () => {
       { host: '127.0.0.1', port },
       { allowPrivate: true, validate: true, payloadBytes: 2 * 1024 * 1024, baselineBytes: 64 * 1024, onEvent: (e) => events.push(e) },
     );
-    expect(events.map((e) => e.type)).toEqual(['start', 'fingerprint', 'probe', 'probe', 'validation', 'probe', 'assessment', 'done']);
+    const types = events.map((e) => e.type);
+    expect(types.filter((t) => t !== 'progress')).toEqual(['start', 'fingerprint', 'probe', 'probe', 'validation', 'probe', 'assessment', 'done']);
+    // The upload is reported as it goes, after the fingerprint rows and before the verdict.
+    const first = types.indexOf('progress');
+    expect(first).toBe(4);
+    expect(types.lastIndexOf('progress')).toBeLessThan(types.indexOf('validation'));
+    expect(events.filter((e) => e.type === 'progress').map((e) => e.type === 'progress' && e.phase)).toContain('payload');
     expect(events.find((e) => e.type === 'probe' && e.id === 'validation')).toMatchObject({ answer: 'yes' });
     expect(result.validate).toBe(true);
     expect(result.findings.validation?.verdict).toBe('triggered');

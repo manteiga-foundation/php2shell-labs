@@ -17,6 +17,15 @@ export type ValidateOptions = {
   path?: string;
   /** Connect to this resolved address; the Host header still carries the name. */
   address?: string;
+  /** Called as the upload goes: the control request, the large request by the megabyte, the wait for the answer. */
+  onProgress?: (p: ValidationProgress) => void;
+};
+
+/** Where the validation stands: `control` while the small request is out, `payload` with the bytes sent so far, `answer` once the last byte is written and the host is deciding. */
+export type ValidationProgress = {
+  phase: 'control' | 'payload' | 'answer';
+  sentBytes: number;
+  totalBytes: number;
 };
 
 export type Validation = {
@@ -29,6 +38,7 @@ export type Validation = {
 } | { ok: false; error: 'unreachable' | 'timeout' };
 
 const BOUNDARY = 'P2SLABS';
+const PROGRESS_STEP = 1024 * 1024;
 
 type RawResponse = { status: number; bodyBytes: number; sentBytes: number; ms: number };
 
@@ -48,6 +58,7 @@ function chunkedPost(
   bytes: number,
   timeoutMs: number,
   address?: string,
+  onSent?: (sentBytes: number, done: boolean) => void,
 ): Promise<RawResponse> {
   return new Promise((resolve, reject) => {
     const started = Date.now();
@@ -117,11 +128,17 @@ function chunkedPost(
       chunk(socket, first);
       const block = Buffer.alloc(16 * 1024, 0x41);
       let remaining = bytes;
+      // One progress call per megabyte: enough for a bar, cheap on the wire.
+      let nextReport = PROGRESS_STEP;
       const pump = () => {
         while (remaining > 0 && socket.writable) {
           const take = Math.min(block.length, remaining);
           remaining -= take;
           sentBytes += take;
+          if (onSent && sentBytes >= nextReport) {
+            nextReport += PROGRESS_STEP;
+            onSent(sentBytes, false);
+          }
           if (take === block.length) {
             chunk(socket, block);
           } else {
@@ -134,6 +151,7 @@ function chunkedPost(
           }
         }
         socket.write('0\r\n\r\n'); // terminating chunk
+        onSent?.(sentBytes, true);
       };
       pump();
     });
@@ -163,8 +181,10 @@ export async function validate(
   const timeoutMs = opts.timeoutMs ?? 90_000;
   const path = opts.path ?? '/';
 
+  const progress = opts.onProgress;
   let baseline: RawResponse;
   try {
+    progress?.({ phase: 'control', sentBytes: 0, totalBytes: payloadBytes });
     baseline = await chunkedPost(host, port, tlsConn, path, baselineBytes, timeoutMs, opts.address);
   } catch (err) {
     const message = (err as Error).message;
@@ -174,7 +194,10 @@ export async function validate(
 
   let payload: RawResponse;
   try {
-    payload = await chunkedPost(host, port, tlsConn, path, payloadBytes, timeoutMs, opts.address);
+    payload = await chunkedPost(host, port, tlsConn, path, payloadBytes, timeoutMs, opts.address, (sentBytes, done) => {
+      progress?.({ phase: 'payload', sentBytes, totalBytes: payloadBytes });
+      if (done) progress?.({ phase: 'answer', sentBytes, totalBytes: payloadBytes });
+    });
   } catch (err) {
     const message = (err as Error).message;
     if (message === 'timeout') return { ok: false, error: 'timeout' };

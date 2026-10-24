@@ -76,7 +76,9 @@ function displayRank(e: StreamEvent): number {
     case 'fingerprint':
       return 1;
     case 'probe':
-      return e.id === 'validation' ? 4 : e.id === 'home' ? 2 : 3;
+      return e.id === 'validation' ? 5 : e.id === 'home' ? 2 : 3;
+    case 'progress':
+      return 4;
     case 'validation':
       return 5;
     case 'assessment':

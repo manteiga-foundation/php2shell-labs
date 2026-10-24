@@ -52,6 +52,14 @@ describe('view 1: entry', () => {
     const consent = page.getByTestId('consent');
     await see(consent);
     expect(await consent.isChecked()).toBe(false);
+    // A real control, not the browser's 13 px default: drawn in the frame's colours and visibly different once ticked.
+    const box = await consent.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(18);
+    const before = await page.evaluate("getComputedStyle(document.querySelector('[data-testid=consent]')).backgroundColor");
+    await consent.check();
+    const after = await page.evaluate("getComputedStyle(document.querySelector('[data-testid=consent]')).backgroundColor");
+    expect(after).not.toBe(before);
+    await consent.uncheck();
     await see(page.getByText(/about 48 MB/));
     // Below the field: the questions people ask, answered in a list, "what is PHP2Shell" first.
     await see(page.getByRole('heading', { name: 'Questions' }));
@@ -104,14 +112,27 @@ describe('view 2: the live report', () => {
     await field.press('Enter');
     await see(page.getByTestId('ring'));
     const words: string[] = [];
+    let sawProgress = false;
+    let sawBytes = false;
     for (let i = 0; i < 80; i++) {
       const w = ((await page.getByTestId('stage-word').textContent()) ?? '').trim();
       if (w && words.at(-1) !== w) words.push(w);
+      const progress = page.getByTestId('validation-progress');
+      if ((await progress.count()) > 0) {
+        sawProgress = true;
+        if (/\d+ of \d+ MB/.test((await progress.textContent()) ?? '')) sawBytes = true;
+      }
       if (w === 'NO PATCH' && (await page.getByTestId('next-step').count()) > 0) break;
       await page.waitForTimeout(50);
     }
     expect(words.at(-1)).toBe('NO PATCH');
     expect(words[0]).toBe('UNREACHABLE'); // the ring starts empty and settles once the host has answered
+    // The validation was visible while it ran (a bar with the megabytes), and has its own sentence afterwards.
+    expect(sawProgress).toBe(true);
+    expect(sawBytes).toBe(true);
+    expect(await page.getByTestId('validation-progress').count()).toBe(0);
+    await see(page.getByTestId('validation-banner'), /confirmed exposed/);
+    await see(page.getByTestId('validation-banner'), /php -v/);
     await see(page.getByTestId('score'), exact('15'));
     await see(page.getByRole('heading', { level: 1 }), exact('Exposed to PHP2Shell'));
     await see(page.getByTestId('verdict'), /no patch available/);
@@ -157,6 +178,7 @@ describe('view 2: the live report', () => {
     await see(page.getByTestId('validation-card'), /Not run/);
     expect(await page.getByTestId('validation-card').textContent()).not.toMatch(/reproduced/i);
     expect(await page.getByText('The validation did not run').count()).toBe(0);
+    expect(await page.getByTestId('validation-banner').count()).toBe(0); // nothing to validate on a protected host
     expect(await page.getByTestId('probe-row').count()).toBe(2);
     await page.context().close();
   });
@@ -167,6 +189,9 @@ describe('view 2: the live report', () => {
     await see(page.getByTestId('next-step'), /Install your branch/);
     await see(page.getByTestId('version-card'), /Fixed in: 8\.2\.35/);
     await see(page.getByText('The validation did not run'));
+    // Not validated: the banner says so and offers to run it, with consent carried in the link.
+    await see(page.getByTestId('validation-banner'), /Not validated/);
+    expect(await page.getByTestId('validation-banner').getByRole('link', { name: 'Validate now' }).getAttribute('href')).toBe('/scan?host=exposed.example&validate=1');
     await page.goto(vite.url + '/scan?host=not-php.example:80&demo=not-php');
     await see(page.getByTestId('stage-word'), exact('NOT PHP'));
     await see(page.getByRole('heading', { level: 1 }), exact('Not a PHP host'));

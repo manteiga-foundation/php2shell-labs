@@ -7,7 +7,7 @@
         "port": 80
       },
       "address": "203.0.113.10",
-      "startedAt": "2026-10-23T22:56:34.191Z",
+      "startedAt": "2026-10-23T23:55:00.755Z",
       "validate": true
     },
     {
@@ -84,7 +84,7 @@
       "port": 80
     },
     "address": "203.0.113.10",
-    "startedAt": "2026-10-23T22:56:34.191Z",
+    "startedAt": "2026-10-23T23:55:00.755Z",
     "ms": 1,
     "validate": true,
     "findings": {

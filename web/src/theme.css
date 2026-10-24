@@ -1466,3 +1466,178 @@ details.tech summary {
 .target-line .nowrap {
   white-space: nowrap;
 }
+
+/* The consent control: a real box in the frame's language, not the browser's 13 px default. */
+.consent input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--base) 60%, transparent);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.consent input:hover,
+.consent input:focus-visible {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  outline: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--base) 60%, transparent), 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.consent input:checked {
+  background: var(--accent);
+}
+
+.consent input:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--bg);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.consent:has(input:checked) {
+  color: var(--text);
+}
+
+.consent:has(input:checked) .hint {
+  color: var(--text-dim);
+}
+
+/* The validation as it runs: a bar drawn from the engine's progress events, under the verdict. */
+.validation-progress {
+  margin: 14px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.validation-progress .label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.validation-progress .bar {
+  position: relative;
+  height: 6px;
+  margin: 8px 0 6px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  overflow: hidden;
+}
+
+.validation-progress .bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* Everything sent, the host deciding: the fill turns into a moving hatch, so even a still frame does not read as finished. */
+.validation-progress .bar span.waiting {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 10px, color-mix(in srgb, var(--accent) 35%, transparent) 10px 20px);
+  background-size: 28px 28px;
+  animation: validation-wait 0.9s linear infinite;
+}
+
+@keyframes validation-wait {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+.validation-progress .phase {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The validation's sentence after the verdict: amber when it reproduced the crash, calm when it did not, faint when it did not run. */
+.validation-banner {
+  margin: 12px 0 0;
+  padding: 10px 14px 10px 40px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+/* Its mark, in the stage's language: a filled dot for a confirmed crash, a ring for not reproduced, a faint ring for not run. */
+.validation-banner::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0.7;
+}
+
+.validation-banner .lead {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.validation-banner code {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.validation-banner.warn {
+  border-color: color-mix(in srgb, var(--stage-hidden) 45%, transparent);
+  border-left-color: var(--stage-hidden);
+  background: color-mix(in srgb, var(--stage-hidden) 12%, transparent);
+  color: var(--text);
+}
+
+.validation-banner.warn::before {
+  background: var(--stage-hidden);
+  border-color: var(--stage-hidden);
+  opacity: 1;
+}
+
+.validation-banner.warn .lead {
+  color: var(--stage-hidden);
+}
+
+.validation-banner.calm {
+  border-left-color: var(--stage-not-affected);
+  background: color-mix(in srgb, var(--stage-not-affected) 7%, transparent);
+}
+
+.validation-banner.calm::before,
+.validation-banner.calm .lead {
+  color: var(--stage-not-affected);
+}
+
+.validation-banner.dim {
+  color: var(--text-faint);
+}
+
+.validation-banner a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}

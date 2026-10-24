@@ -26,6 +26,8 @@ export interface ReportState {
   startedAt: string | null;
   /** Whether the reader consented to the validation for this scan. */
   validate: boolean;
+  /** Where the validation's upload stands while it runs; null before it starts and once the verdict is in. */
+  validationProgress: { phase: 'control' | 'payload' | 'answer'; sentBytes: number; totalBytes: number } | null;
   findings: Findings;
   assessment: Assessment;
   probes: ProbeRow[];
@@ -46,6 +48,7 @@ export function initialReport(): ReportState {
     address: null,
     startedAt: null,
     validate: false,
+    validationProgress: null,
     findings,
     assessment: assess(findings),
     probes: [],
@@ -96,10 +99,12 @@ export function applyEvent(state: ReportState, event: StreamEvent): ReportState 
       findings.signs = fp.signs ?? [];
       return { ...state, findings, assessment: assess(findings) };
     }
+    case 'progress':
+      return { ...state, validationProgress: { phase: event.phase, sentBytes: event.sentBytes, totalBytes: event.totalBytes } };
     case 'validation': {
       const findings = cloneFindings(state.findings);
       findings.validation = { ...event.validation };
-      return { ...state, findings, assessment: assess(findings) };
+      return { ...state, findings, assessment: assess(findings), validationProgress: null };
     }
     case 'assessment':
       return { ...state, assessment: event.assessment };

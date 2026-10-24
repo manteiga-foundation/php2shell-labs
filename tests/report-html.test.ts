@@ -21,6 +21,8 @@ describe('the PDF report HTML (five landscape pages)', () => {
     expect(html).toContain('size: 11in 8.5in');
     expect(html).toContain(SHARE);
     expect(html).toContain('CVE-2026-109618');
+    // The validation's sentence sits on the cover when it ran.
+    expect(html).toMatch(/class="cover-validation warn">The validation reproduced the crash/);
   });
 
   test('the probe table has one row per question, and the validation evidence reads as a warning, never as a pass', () => {

@@ -6,6 +6,7 @@ import { Database } from 'bun:sqlite';
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import worker, { type Env } from '../worker/src/index';
 import { SCAN_FIXTURES } from '../web/src/fixtures';
+import { MESSAGES } from '../web/src/i18n/messages';
 
 const ORIGIN = 'https://php2shell-labs.taptok-test.workers.dev';
 
@@ -103,8 +104,12 @@ describe('POST /api/scan', () => {
     expect(third.map((e) => e.type).slice(-2)).toEqual(['result', 'saved']); // fresh: a full stream, not the two cached lines
     expect(engineCalls.at(-1)).toEqual({ host: 'exposed.example', port: 443, validate: true });
     await settle();
+    // A later plain request is served from the validated result; its row records the caller's consent (none), not the stored one.
+    const fourth = await events(await scan({ host: 'exposed.example' }));
+    expect(fourth[1].cached).toBe(true);
+    await settle();
     const rows = await env.DB.prepare('SELECT validate, cache_hit FROM scans ORDER BY rowid').all<{ validate: number; cache_hit: number }>();
-    expect(rows.results).toEqual([{ validate: 0, cache_hit: 0 }, { validate: 0, cache_hit: 1 }, { validate: 1, cache_hit: 0 }]);
+    expect(rows.results).toEqual([{ validate: 0, cache_hit: 0 }, { validate: 0, cache_hit: 1 }, { validate: 1, cache_hit: 0 }, { validate: 0, cache_hit: 1 }]);
   });
 
   test('validations have their own hourly limit per caller, and a 429 names it by code', async () => {
@@ -167,6 +172,7 @@ describe('results and pages', () => {
     expect(page).toContain(`/og/no-patch.png`);
     expect(page).toContain('no-patch.example');
     expect(page).toMatch(/<html lang="es"/);
+    expect(page).toContain(MESSAGES.es.report.validation.banner.reproduced.slice(0, 40).replace(/'/g, '&#39;'));
     const stranger = await worker.fetch(new Request(`${ORIGIN}/r/AAAAAAAAAAAA`), env, ctx);
     expect(stranger.status).toBe(200);
     expect(await stranger.text()).not.toContain('noindex');

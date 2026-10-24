@@ -77,6 +77,21 @@ describe('report model: the live report built from the event stream', () => {
     expect(s.assessment.notes.some((n) => n.id === 'validation-reproduced')).toBe(true);
   });
 
+  test('progress events drive the validation bar, and the verdict clears it', () => {
+    let s = initialReport();
+    s = applyEvent(s, { type: 'start', target: { host: 'x.example', port: 80 }, address: '93.184.216.34', startedAt: new Date().toISOString(), validate: true });
+    expect(s.validationProgress).toBeNull();
+    s = applyEvent(s, { type: 'progress', id: 'validation', phase: 'control', sentBytes: 0, totalBytes: 48, ms: 10 });
+    expect(s.validationProgress).toEqual({ phase: 'control', sentBytes: 0, totalBytes: 48 });
+    s = applyEvent(s, { type: 'progress', id: 'validation', phase: 'payload', sentBytes: 12, totalBytes: 48, ms: 300 });
+    expect(s.validationProgress).toEqual({ phase: 'payload', sentBytes: 12, totalBytes: 48 });
+    s = applyEvent(s, { type: 'progress', id: 'validation', phase: 'answer', sentBytes: 48, totalBytes: 48, ms: 900 });
+    expect(s.validationProgress?.phase).toBe('answer');
+    s = applyEvent(s, { type: 'validation', validation: { verdict: 'not-triggered', baseline: { status: 200, bodyBytes: 10 }, payload: { status: 200, bodyBytes: 10, sentBytes: 48, ms: 950 }, signature: 'alike' } });
+    expect(s.validationProgress).toBeNull();
+    expect(s.findings.validation?.verdict).toBe('not-triggered');
+  });
+
   test('an in-band error ends the report with the message', () => {
     const s = applyEvent(initialReport(), { type: 'error', error: 'refused' } as never);
     expect(s.status).toBe('error');

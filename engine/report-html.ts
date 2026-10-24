@@ -219,6 +219,7 @@ export function renderReportHtml(result: ScanResult, options: ReportOptions): st
         <div class="cover-verdict">
           <div class="cover-heading">${esc(heading(a))}</div>
           <p>${esc(a.verdict)}</p>
+          ${f.validation ? `<p class="cover-validation ${f.validation.verdict === 'triggered' ? 'warn' : 'calm'}">${esc(f.validation.verdict === 'triggered' ? 'The validation reproduced the crash: treat this host as confirmed exposed. Verify on the server (php -v) and install the fix.' : 'The validation did not reproduce the crash within 48 MB. The version still decides; the memory limit may sit above the test.')}</p>` : ''}
           <div class="next"><div class="label">The one next step</div><div class="title">${esc(a.nextStep.title)}</div></div>
         </div>
       </div>
@@ -397,6 +398,9 @@ ul.small { padding-left: 16px; }
 .cover-verdict { flex: 1; }
 .cover-heading { font-size: 34px; font-weight: 700; letter-spacing: -0.3px; }
 .cover-verdict p { font-size: 15px; color: #475569; line-height: 1.55; margin-top: 10px; }
+.cover-validation { font-size: 13px !important; padding: 8px 12px; border-left: 3px solid #E2E8F0; }
+.cover-validation.warn { border-left-color: ${STAGE_COLOUR.hidden}; background: rgba(201,150,30,0.08); color: ${INK} !important; }
+.cover-validation.calm { border-left-color: ${STAGE_COLOUR['not-affected']}; }
 .next { margin-top: 16px; padding: 12px 16px; border-left: 4px solid ${GOLD}; background: rgba(184,144,46,0.07); }
 .next .label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: ${GOLD}; font-weight: 700; }
 .next .title { font-size: 15px; font-weight: 600; margin-top: 2px; }

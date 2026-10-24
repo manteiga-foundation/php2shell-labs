@@ -66,7 +66,8 @@ export function previewFor(result: ScanResult, id: string, origin: string, local
   const step = t.report.steps[result.assessment.nextStep.id as NextStepId] ?? result.assessment.nextStep;
   return {
     title: `${t.meta.shareTitle(host, t.stage.label[stage])} · PHP2Shell Labs`,
-    description: t.meta.shareDescription(t.report.verdict[stage], step.title),
+    // The validation's sentence travels with the preview when it ran: the share is often the proof.
+    description: `${t.meta.shareDescription(t.report.verdict[stage], step.title)}${result.findings.validation ? ` ${result.findings.validation.verdict === 'triggered' ? t.report.validation.banner.reproduced : t.report.validation.banner.notReproduced}` : ''}`,
     image: `${origin}/og/${stage}.png`,
     url: `${origin}${localePath(locale, `/r/${id}`)}`,
   };

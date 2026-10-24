@@ -11,8 +11,9 @@ that changes it; `AGENTS.md` stays the contract.
   signature by comparison, never by fixed statuses); the ladder (`assess.ts`, rubric in
   `docs/scoring.md`); the scan streaming its events with the fingerprint first so the ring never
   shows a word it takes back; the HTTP face (`server.ts`: NDJSON, bearer token, concurrency cap
-  held for the stream's life, 120 s idle timeout for the upload); the command line with the
-  terminal renderer; the PDF pages (`report-html.ts`).
+  held for the stream's life, 120 s idle timeout for the upload); `progress` events streamed
+  by the megabyte while the validation uploads; the command line with the terminal renderer;
+  the PDF pages (`report-html.ts`).
 - Edge (`worker/`): validation with the engine's parser, DNS-over-HTTPS resolution and the refusal
   list again, rate limits per caller, per host and per caller for validations (D1 counters), the
   24 h exposure cache that never serves a consented validation, streaming pass-through with the
@@ -21,7 +22,11 @@ that changes it; `AGENTS.md` stays the contract.
   localized index for six language prefixes.
 - Web (`web/`): entry with the consent box off by default and eight questions; the live report
   (ring, verdict, next step, recommendations, Version / Validation / Foundations cards, probe
-  table, download dialog with PDF progress, share); shared results with the call to action; the
+  table, download dialog with PDF progress, share); the validation made legible: a framed
+  consent control, a progress strip drawn from the engine's events while the 48 MB request
+  uploads, and a banner of its own afterwards (reproduced: verify on the server and patch; not
+  reproduced: the version still decides; not run: a link that carries consent); shared results
+  with the call to action; the
   private metrics view with the hosts table and .xlsx export; the API page. Six languages (en, es,
   pt, fr, de, ja) with the engine's English kept for the API and the terminal. Open Graph images per
   stage. One-column phone layout, ring word measured to fit in every language.
@@ -44,6 +49,11 @@ that changes it; `AGENTS.md` stays the contract.
 - Renderer: Fly app `php2shell-render` (iad), https://php2shell-render.fly.dev, scales to zero.
 
 ## Findings worth keeping
+
+- From Fly the whole validation against rest.vulnweb.com takes about 400 ms, so without a
+  progress strip the consent box appeared to do nothing; the pacer now shows the upload at
+  70 ms per megabyte. A cache-served request used to copy the stored row's `validate` flag,
+  overcounting validations in the metrics; it records the caller's consent.
 
 - The logo query (`?=PHPE9568F34-...`) is PHP's easter egg, removed in PHP 5.5: on any modern host
   it answers no, which an earlier version of the engine read as "not PHP". The session cookie and

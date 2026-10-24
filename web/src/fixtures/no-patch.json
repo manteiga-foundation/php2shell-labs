@@ -7,7 +7,7 @@
         "port": 80
       },
       "address": "203.0.113.10",
-      "startedAt": "2026-10-23T22:56:34.178Z",
+      "startedAt": "2026-10-23T23:55:00.739Z",
       "validate": true
     },
     {
@@ -27,7 +27,7 @@
           "logo"
         ]
       },
-      "ms": 5
+      "ms": 6
     },
     {
       "type": "probe",
@@ -35,7 +35,7 @@
       "label": "One ordinary visit",
       "answer": "yes",
       "detail": "HTTP 200, PHP/7.1.26",
-      "ms": 5
+      "ms": 6
     },
     {
       "type": "probe",
@@ -43,7 +43,47 @@
       "label": "Signs of PHP",
       "answer": "yes",
       "detail": "the logo query answered with the PHP image",
-      "ms": 5
+      "ms": 6
+    },
+    {
+      "type": "progress",
+      "id": "validation",
+      "phase": "control",
+      "sentBytes": 0,
+      "totalBytes": 2097152,
+      "ms": 0
+    },
+    {
+      "type": "progress",
+      "id": "validation",
+      "phase": "payload",
+      "sentBytes": 1048576,
+      "totalBytes": 2097152,
+      "ms": 3
+    },
+    {
+      "type": "progress",
+      "id": "validation",
+      "phase": "payload",
+      "sentBytes": 2097152,
+      "totalBytes": 2097152,
+      "ms": 4
+    },
+    {
+      "type": "progress",
+      "id": "validation",
+      "phase": "payload",
+      "sentBytes": 2097152,
+      "totalBytes": 2097152,
+      "ms": 4
+    },
+    {
+      "type": "progress",
+      "id": "validation",
+      "phase": "answer",
+      "sentBytes": 2097152,
+      "totalBytes": 2097152,
+      "ms": 4
     },
     {
       "type": "validation",
@@ -68,7 +108,7 @@
       "label": "Exploit validation",
       "answer": "yes",
       "detail": "an empty 200 where the application answered 401 with a page",
-      "ms": 3
+      "ms": 5
     },
     {
       "type": "assessment",
@@ -111,7 +151,7 @@
     },
     {
       "type": "done",
-      "ms": 9
+      "ms": 11
     }
   ],
   "result": {
@@ -120,8 +160,8 @@
       "port": 80
     },
     "address": "203.0.113.10",
-    "startedAt": "2026-10-23T22:56:34.178Z",
-    "ms": 9,
+    "startedAt": "2026-10-23T23:55:00.739Z",
+    "ms": 11,
     "validate": true,
     "findings": {
       "reachable": true,
