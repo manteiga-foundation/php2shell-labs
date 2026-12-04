@@ -189,7 +189,7 @@ export function HostsTable({ hosts, generatedAt }: { hosts: HostRow[]; generated
             {shown.rows.length === 0 && (
               <tr>
                 <td colSpan={columns} className="dim" data-testid="hosts-empty">
-                  {hosts.length === 0 ? 'No hosts tested in the last 30 days.' : "No host matches these filters. Clear them to see the whole list."}
+                  {hosts.length === 0 ? 'No hosts tested yet.' : "No host matches these filters. Clear them to see the whole list."}
                 </td>
               </tr>
             )}

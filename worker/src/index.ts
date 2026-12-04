@@ -412,17 +412,18 @@ async function metricsRoute(request: Request, env: Env): Promise<Response> {
   const countryCount = await env.DB.prepare("SELECT COUNT(DISTINCT country) AS n FROM scans WHERE created_at >= ? AND client = 'web' AND country IS NOT NULL").bind(since).first<{ n: number }>();
   const ports = await env.DB.prepare("SELECT detail, COUNT(*) AS n FROM failures WHERE reason = 'Port not allowed' AND created_at >= ? GROUP BY detail ORDER BY n DESC LIMIT 5").bind(since).all<{ detail: string; n: number }>();
 
+  // Every host ever tested, not the last 30 days only (the maintainer, 4 December 2026).
   const hosts = await env.DB.prepare(
     `SELECT s.host, s.port, s.stage, s.score, s.id AS lastId, s.created_at AS lastAt,
-            (SELECT COUNT(*) FROM scans c WHERE c.host = s.host AND c.port = s.port AND c.created_at >= ? AND c.client = 'web') AS scans
+            (SELECT COUNT(*) FROM scans c WHERE c.host = s.host AND c.port = s.port AND c.client = 'web') AS scans
      FROM scans s
-     WHERE s.cache_hit = 0 AND s.created_at >= ? AND s.client = 'web'
+     WHERE s.cache_hit = 0 AND s.client = 'web'
        AND s.created_at = (SELECT MAX(created_at) FROM scans m WHERE m.host = s.host AND m.port = s.port AND m.cache_hit = 0 AND m.client = 'web')
-     ORDER BY s.created_at DESC LIMIT 300`,
+     ORDER BY s.created_at DESC`,
   )
-    .bind(since, since)
     .all<{ host: string; port: number; stage: string; score: number; lastId: string; lastAt: number; scans: number }>();
 
+  const allScans = await env.DB.prepare("SELECT COUNT(*) AS n FROM scans WHERE client = 'web'").first<{ n: number }>();
   const failMap = new Map(failuresByDay.results.map((r) => [r.day, r.n]));
   const sorted = timings.results.map((t) => t.ms);
   const pct = (p: number) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))] : 0);
@@ -434,7 +435,7 @@ async function metricsRoute(request: Request, env: Env): Promise<Response> {
 
   return json({
     generatedAt: new Date(now).toISOString(),
-    totals: { ...totals, sharedOpens: opens?.n ?? 0, pdfDownloads: downloads?.n ?? 0, medianScore, countries: countryCount?.n ?? 0 },
+    totals: { ...totals, allScans: allScans?.n ?? totals.scans, sharedOpens: opens?.n ?? 0, pdfDownloads: downloads?.n ?? 0, medianScore, countries: countryCount?.n ?? 0 },
     days: days.results.map((d) => ({
       date: d.day,
       scans: d.scans,

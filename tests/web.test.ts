@@ -246,6 +246,14 @@ describe('view 3: the private metrics view', () => {
     const { page, errors } = await open('/metrics?demo=1');
     await see(page.getByRole('heading', { level: 1 }), exact('Metrics'));
     await see(page.getByTestId('metric-scans'), /\d/);
+    // Scans counts every scan ever made; the 30-day count takes the tile Cache hits had.
+    const tile = (id: string) => page.evaluate(`document.querySelector('[data-testid="${id}"]').parentElement.querySelector('.label').textContent`);
+    expect(await tile('metric-scans')).toBe('Scans');
+    expect(await tile('metric-scans-30d')).toBe('Scans, 30 days');
+    const allTime = Number((await page.getByTestId('metric-scans').innerText()).replace(/\D/g, ''));
+    const month = Number((await page.getByTestId('metric-scans-30d').innerText()).replace(/\D/g, ''));
+    expect(allTime).toBeGreaterThan(month);
+    expect(await page.getByText('Cache hits', { exact: true }).count()).toBe(0);
     await see(page.getByTestId('metric-hosts'), /\d/);
     await see(page.getByTestId('metric-pdfs'), /\d/);
     await see(page.getByTestId('metric-validations'), /\d/);

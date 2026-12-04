@@ -194,6 +194,19 @@ describe('results and pages', () => {
     expect(m.hosts.map((h) => h.stage).sort()).toEqual(['no-patch', 'protected']);
   });
 
+  test('Scans counts every scan ever made, and the hosts table lists every host ever tested, not the last 30 days only', async () => {
+    const old = Date.now() - 60 * 86400_000;
+    await env.DB.prepare("INSERT INTO scans (id, host, port, stage, score, created_at, result, client, cache_hit) VALUES ('OLDSCAN00001', 'old.example', 443, 'protected', 100, ?, '{}', 'web', 0)").bind(old).run();
+    await (await scan({ host: 'protected.example' })).text();
+    await settle();
+    const res = await worker.fetch(new Request(`${ORIGIN}/api/metrics`, { headers: { 'cf-access-jwt-assertion': 'x' } }), env, ctx);
+    const m = (await res.json()) as { totals: { scans: number; allScans: number }; hosts: { host: string; scans: number }[] };
+    expect(m.totals.scans).toBe(1);
+    expect(m.totals.allScans).toBe(2);
+    expect(m.hosts.map((h) => h.host).sort()).toEqual(['old.example', 'protected.example']);
+    expect(m.hosts.find((h) => h.host === 'old.example')?.scans).toBe(1);
+  });
+
   test('the sitemap lists the entry page in every language and nothing unlisted', async () => {
     const xml = await (await worker.fetch(new Request(`${ORIGIN}/sitemap.xml`), env, ctx)).text();
     expect(xml.match(/<url>/g)?.length).toBe(7);

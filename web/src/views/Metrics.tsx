@@ -59,9 +59,9 @@ export function Metrics() {
       <section className="section">
         <h2>Use</h2>
         <div className="counts">
-          <Count label="Scans, 30 days" value={data.totals.scans} testId="metric-scans" />
+          <Count label="Scans" value={data.totals.allScans ?? data.totals.scans} testId="metric-scans" />
           <Count label="Unique hosts" value={data.totals.hosts} testId="metric-hosts" />
-          <Count label="Cache hits" value={data.totals.cacheHits} />
+          <Count label="Scans, 30 days" value={data.totals.scans} testId="metric-scans-30d" />
           <Count label="Shared links opened" value={data.totals.sharedOpens} />
           <Count label="Reports downloaded" value={data.totals.pdfDownloads ?? 0} testId="metric-pdfs" />
           <Count label="Failures, 30 days" value={data.totals.failures} />

@@ -35,6 +35,10 @@ that changes it; `AGENTS.md` stays the contract.
 - Tests: `bun run test:unit` (engine, policy, worker against bun:sqlite with the real schema,
   report model, i18n shape, openapi, README contract), `bun test tests/web.test.ts` (Chromium),
   `bun test tests/render.test.ts` (Chromium PDF).
+- Metrics (4 December 2026, the maintainer): the Scans count is every scan ever made (75 live that
+  day), the 30-day count takes the tile Cache hits had (5), and Hosts tested lists every host ever
+  tested (52), no longer the last 30 days and 300 rows; the worker test pins a 60-day-old scan in
+  both. Tests 202. Deployed (version 96ee2642).
 
 ## Emulated
 

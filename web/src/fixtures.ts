@@ -28,7 +28,7 @@ export const FIXTURE_NAMES = Object.keys(SCAN_FIXTURES);
 /** The metrics the private view shows, generated deterministically for 30 days. */
 export interface MetricsData {
   generatedAt: string;
-  totals: { scans: number; hosts: number; cacheHits: number; sharedOpens: number; pdfDownloads: number; failures: number; validations?: number; medianScore?: number; countries?: number };
+  totals: { scans: number; allScans?: number; hosts: number; cacheHits: number; sharedOpens: number; pdfDownloads: number; failures: number; validations?: number; medianScore?: number; countries?: number };
   days: { date: string; scans: number; hosts: number; stages: Record<string, number>; failures: number; validations?: number; p50: number; p95: number }[];
   failures: { reason: string; count: number }[];
   referrers: { source: string; count: number }[];
@@ -100,6 +100,8 @@ export function demoMetrics(now = new Date('2026-10-23T12:00:00Z'), hostCount = 
     }),
     { scans: 0, hosts: 0, cacheHits: 0, sharedOpens: 0, pdfDownloads: 0, failures: 0, validations: 0, medianScore: 50, countries: 14 } as MetricsData['totals'],
   );
+  // Every scan ever made: the thirty days and the weeks before them.
+  totals.allScans = totals.scans + 1_204;
   return {
     generatedAt: now.toISOString(),
     totals,
